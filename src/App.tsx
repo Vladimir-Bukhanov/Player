@@ -1,11 +1,5 @@
-
+import Header from './components/Header/Header';
 
 export default function App() {
-
-  return (
-    <h1>
-     Player
-    </h1>
-  )
+  return <Header />;
 }
-
