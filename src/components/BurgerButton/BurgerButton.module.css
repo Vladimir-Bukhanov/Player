@@ -8,6 +8,8 @@
   border: none;
 }
 
+.burger__button span,
+.burger__button::before,
 .burger__button::after {
   position: absolute;
   top: 50%;
@@ -18,9 +20,32 @@
   height: 2px;
   background-color: #898989;
   border-radius: 4px;
-  box-shadow:
-    0 -8px #898989,
-    0 8px #898989;
+  transition: transform 0.3s ease;
+}
+
+.burger__button span {
+  transform: translate(-50%, -50%);
+}
+
+.burger__button::before {
+  transform: translate(-50%, -50%) translateY(-8px);
+}
+
+.burger__button::after {
+  transform: translate(-50%, -50%) translateY(8px);
+}
+
+.burger__button.isActive span {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0);
+}
+
+.burger__button.isActive::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.burger__button.isActive::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 @media (min-width: 390px) and (max-width: 1024px) {
