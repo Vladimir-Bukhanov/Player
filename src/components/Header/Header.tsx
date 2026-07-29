@@ -18,8 +18,8 @@ export default function Header() {
         </a>
 
         <div className={styles.header__main}>
-          <p className={styles.header__title}>Discover</p>
           <nav className={styles.navbar}>
+            <p className={styles.header__title}>Discover</p>
             <NavLink
               to="/"
               className={({ isActive }) =>
@@ -92,6 +92,7 @@ export default function Header() {
             </NavLink>
           </nav>
         </div>
+        <button className={styles.burger__button}></button>
       </div>
     </header>
   );
