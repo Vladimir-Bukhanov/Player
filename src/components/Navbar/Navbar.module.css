@@ -1,0 +1,43 @@
+.navbar {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navbar__text {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+@media (min-width: 390px) and (max-width: 1024px) {
+  .navbar {
+    display: none;
+  }
+}
+
+.navbar__link {
+  display: flex;
+  height: 54px;
+  padding: 8px 24px;
+  text-decoration: none;
+  align-items: center;
+  font-weight: 600;
+  font-size: 16px;
+  color: var(--Neutral-300, #6e6e6e);
+}
+
+.navbar__link svg path {
+  stroke: #6e6e6e;
+}
+
+.activeLink {
+  background: linear-gradient(90deg, #f17900 0%, #ffb366 100%);
+  border-radius: 8px;
+  color: #fff;
+}
+
+.activeLink svg path {
+  stroke: white;
+}
