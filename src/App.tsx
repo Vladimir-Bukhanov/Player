@@ -1,6 +1,7 @@
 import Header from './components/Header/Header';
 import LiveMusic from './components/LiveMusic/LiveMusic';
 import styles from './App.module.css';
+import MainContent from './components/MainContent/MainContent';
 
 export default function App() {
   return (
@@ -8,6 +9,7 @@ export default function App() {
       <Header />
       <main className={styles.content}>
         <LiveMusic />
+        <MainContent />
       </main>
     </div>
   );
