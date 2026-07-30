@@ -1,5 +1,5 @@
 import type { ITrack } from '../../types/Track';
-import styles from './Compositions.module.css';
+import styles from './CompositionItem.module.css';
 
 interface ICardItem {
   composition: ITrack;
