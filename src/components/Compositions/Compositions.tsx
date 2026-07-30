@@ -1,5 +1,6 @@
 import { useFetchTracks } from '../../hooks/useFetchTracks';
 import CompositionsList from '../CompositionsList/CompositionsList';
+import PaginationButtons from '../PaginationButtons/PaginationButtons';
 import styles from './Compositions.module.css';
 
 export default function Compositions() {
@@ -10,10 +11,10 @@ export default function Compositions() {
       <p className={styles.compositions__title}>Search results</p>
       {loading && <p>Loading...</p>}
       {error && <p>Error...</p>}
-      <CompositionsList compositions={tracks} />
-      <div className={styles.pagination__container}>
-        <button className={styles.prev__btn}>Prev</button>
-        <button className={styles.next__btn}>Next</button>
+
+      <div className={styles.compositions__content}>
+        <CompositionsList compositions={tracks} />
+        <PaginationButtons />
       </div>
     </section>
   );

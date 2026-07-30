@@ -1,17 +1,21 @@
 .compositions {
   width: 100%;
   height: 493px;
-  position: relative;
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-direction: column;
 }
 
 .compositions__title {
-  position: absolute;
-  top: 0;
-  left: 0;
   font-weight: 500;
   font-size: 24px;
   color: #121212;
+  margin-bottom: 24px;
+}
+
+.compositions__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  width: 100%;
 }
