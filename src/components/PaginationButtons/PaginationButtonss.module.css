@@ -1,0 +1,28 @@
+@import url('https://googleapis.com');
+
+.pagination__container {
+  position: absolute;
+  bottom: 0;
+  right: 136px;
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  display: flex;
+  height: 40px;
+  width: 36px;
+  align-items: center;
+  border: 1px solid #dbdbdb;
+  border-radius: 8px;
+  justify-content: center;
+  color: #dbdbdb;
+  font-weight: 600;
+  font-size: 16px;
+  font-family: 'Lexend Deca', sans-serif;
+}
+
+.btn.active {
+  border: 1px solid #f17900;
+  color: #f17900;
+}

@@ -11,6 +11,10 @@ export default function Compositions() {
       {loading && <p>Loading...</p>}
       {error && <p>Error...</p>}
       <CompositionsList compositions={tracks} />
+      <div className={styles.pagination__container}>
+        <button className={styles.prev__btn}>Prev</button>
+        <button className={styles.next__btn}>Next</button>
+      </div>
     </section>
   );
 }
