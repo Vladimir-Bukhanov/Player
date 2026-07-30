@@ -1,12 +1,14 @@
 import type { ITrack } from '../../types/Track';
 import styles from './CompositionItem.module.css';
 import play from '../../assets/play-btn.png';
+import { usePlayerContext } from '../../hooks/usePlayer';
 
 interface ICardItem {
   composition: ITrack;
 }
 
 export default function CompositionItem({ composition }: ICardItem) {
+  const { playTrack } = usePlayerContext();
   const cover =
     composition.artwork?.['480x480'] ?? composition.artwork?.['150x150'];
 
@@ -22,7 +24,14 @@ export default function CompositionItem({ composition }: ICardItem) {
         ) : (
           <div className={styles.composition__imagePlaceholder} aria-hidden />
         )}
-        <img src={play} alt="" className={styles.play__btn} />
+        <button
+          type="button"
+          className={styles.play__btn}
+          aria-label={`Play ${composition.title}`}
+          onClick={() => playTrack(composition)}
+        >
+          <img src={play} alt="" />
+        </button>
       </div>
       <p className={styles.composition__title}>{composition.title}</p>
       <p className={styles.composition__author}>{composition.user.name}</p>
