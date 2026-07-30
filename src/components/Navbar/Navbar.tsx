@@ -1,12 +1,18 @@
 import { NavLink } from 'react-router-dom';
 import styles from './Navbar.module.css';
+import { useDialogContext } from '../../hooks/useDialog';
 
 export default function Navbar() {
+  const { isOpen, closeDialog } = useDialogContext();
+
   return (
-    <nav className={styles.navbar}>
+    <nav
+      className={isOpen ? `${styles.navbar} ${styles.mobile}` : styles.navbar}
+    >
       <p className={styles.navbar__text}>Discover</p>
       <NavLink
         to="/"
+        onClick={closeDialog}
         className={({ isActive }) =>
           isActive
             ? `${styles.navbar__link} ${styles.activeLink}`
@@ -30,6 +36,7 @@ export default function Navbar() {
       </NavLink>
       <NavLink
         to="/favorites"
+        onClick={closeDialog}
         className={({ isActive }) =>
           isActive
             ? `${styles.navbar__link} ${styles.activeLink}`

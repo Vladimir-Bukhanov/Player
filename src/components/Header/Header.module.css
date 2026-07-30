@@ -6,17 +6,6 @@
   box-shadow: 0px 4px 20px 0px #0000001f;
 }
 
-@media (min-width: 390px) and (max-width: 1024px) {
-  .header__inner {
-    width: 100%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 80px;
-    padding: 24px;
-  }
-}
-
 .header__main {
   width: 100%;
   display: flex;
@@ -24,7 +13,30 @@
   margin-top: 24px;
 }
 
-@media (min-width: 390px) and (max-width: 1024px) {
+@media (max-width: 1024px) {
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    border-radius: 24px 24px 0 0;
+    overflow: hidden;
+  }
+
+  .header__inner {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+    padding: 24px;
+    border-radius: 24px 24px 0 0;
+    box-shadow: none;
+  }
+
+  .header__main {
+    display: none;
+  }
+
   .logo__image {
     width: 127px;
     height: 32px;

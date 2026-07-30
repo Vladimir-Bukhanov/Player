@@ -1,5 +1,6 @@
 .navbar {
   width: 100%;
+  max-width: 520px;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -11,9 +12,13 @@
   margin-bottom: 20px;
 }
 
-@media (min-width: 390px) and (max-width: 1024px) {
+@media (max-width: 1024px) {
   .navbar {
     display: none;
+  }
+
+  .navbar.mobile {
+    display: flex;
   }
 }
 
