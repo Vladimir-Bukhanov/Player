@@ -1,0 +1,67 @@
+.select {
+  position: relative;
+  min-width: 150px;
+}
+
+.select__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: var(--colors-light, #fefefe);
+  border-radius: 10px;
+  padding: 10px 8px 10px 16px;
+  box-shadow: 0px 4px 20px 0px #f1790033;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 500;
+  color: #252729;
+  border: none;
+  cursor: pointer;
+}
+
+.select__arrow {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #252729;
+  border-bottom: 2px solid #252729;
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+  margin-right: 6px;
+  margin-bottom: 4px;
+}
+
+.select__arrow_open {
+  transform: rotate(-135deg);
+  margin-bottom: 0;
+  margin-top: 4px;
+}
+
+.select__list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 10;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  background: #fefefe;
+  border-radius: 10px;
+  box-shadow: 0px 4px 20px 0px #ffd6004d;
+}
+
+.select__option {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 500;
+  color: #252729;
+  cursor: pointer;
+}

@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   align-items: start;
-  justify-content: start;
+  justify-content: space-between;
   background-image: url('../../assets/player-bg.png');
   background-size: cover;
   background-position: center;
@@ -18,7 +18,6 @@
   gap: 15px;
   align-self: flex-end;
   align-items: center;
-  margin-bottom: 32px;
 }
 
 .sort__player label {
@@ -41,6 +40,11 @@
   border: none;
 }
 
+.composition {
+  max-width: 545px;
+  width: 100%;
+}
+
 .player__title {
   font-weight: 500;
   font-size: 24px;
@@ -49,7 +53,16 @@
 }
 
 audio {
-  max-width: 545px;
-  width: 100%;
   height: 57px;
+  width: 100%;
+}
+
+@media (max-width: 1024px) {
+  .player__container {
+    padding: 24px 16px;
+  }
+
+  .sort__player {
+    align-self: flex-start;
+  }
 }
