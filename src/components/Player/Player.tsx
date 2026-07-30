@@ -1,4 +1,7 @@
+import { useEffect, useRef } from 'react';
 import CustomSelect from '../CustomSelect/CustomSelect';
+import { usePlayerContext } from '../../hooks/usePlayer';
+import { getTrackStreamUrl } from '../../utils/getTrackStreamUrl';
 import styles from './Player.module.css';
 
 const SORT_OPTIONS = [
@@ -7,6 +10,20 @@ const SORT_OPTIONS = [
 ];
 
 export default function Player() {
+  const { currentTrack } = usePlayerContext();
+  const audioRef = useRef<HTMLAudioElement>(null);
+
+  const streamUrl = currentTrack
+    ? getTrackStreamUrl(currentTrack.id)
+    : undefined;
+
+  useEffect(() => {
+    if (!audioRef.current || !streamUrl) return;
+
+    audioRef.current.load();
+    void audioRef.current.play();
+  }, [streamUrl]);
+
   return (
     <div className={styles.player__container}>
       <div className={styles.sort__player}>
@@ -14,12 +31,12 @@ export default function Player() {
         <CustomSelect options={SORT_OPTIONS} placeholder="Select Item" />
       </div>
       <div className={styles.composition}>
-        <p className={styles.player__title}>Select a track to listen to</p>
-        <audio controls>
-          <source src="song.mp3" type="audio/mpeg" />
-          <source src="song.ogg" type="audio/ogg" />
-          <source src="song.wav" type="audio/wav" />
-        </audio>
+        <p className={styles.player__title}>
+          {currentTrack
+            ? `${currentTrack.title} — ${currentTrack.user.name}`
+            : 'Select a track to listen to'}
+        </p>
+        <audio ref={audioRef} controls src={streamUrl} />
       </div>
     </div>
   );
