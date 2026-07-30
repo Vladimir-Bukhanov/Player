@@ -1,10 +1,14 @@
+import Player from '../Player/Player';
 import SearchTerm from '../SearchTerm/SearchTerm';
 import styles from './MainContent.module.css';
 
 export default function MainContent() {
   return (
-    <div className={styles.mainContent__container}>
-      <SearchTerm />
-    </div>
+    <section>
+      <div className={styles.mainContent__container}>
+        <SearchTerm />
+        <Player />
+      </div>
+    </section>
   );
 }

@@ -1,4 +1,4 @@
-import logo from '../../assets/logo.svg';
+import logo from '../../assets/icons/logo.svg';
 import BurgerButton from '../BurgerButton/BurgerButton';
 import Navbar from '../Navbar/Navbar';
 import Overlay from '../Overlay/Overlay';
