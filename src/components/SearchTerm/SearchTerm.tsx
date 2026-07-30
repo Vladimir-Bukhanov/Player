@@ -1,5 +1,9 @@
+import { useState } from 'react';
 import styles from './SearchTerm.module.css';
+
 export default function SearchTerm() {
+  const [value, setValue] = useState('');
+
   return (
     <div className={styles.search__container}>
       <svg
@@ -16,10 +20,19 @@ export default function SearchTerm() {
       </svg>
       <input
         type="text"
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
         placeholder="Search artist, title, album"
         className={styles.search__input}
       />
-      <button className={styles.delete__button}></button>
+      {value && (
+        <button
+          type="button"
+          className={styles.delete__button}
+          aria-label="Clear search"
+          onClick={() => setValue('')}
+        />
+      )}
     </div>
   );
 }
