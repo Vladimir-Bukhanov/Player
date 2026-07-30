@@ -1,6 +1,6 @@
-import type { User } from './User';
+import type { IUser } from './User';
 
-export interface Track {
+export interface ITrack {
   id: string;
   title: string;
   description: string | null;
@@ -11,5 +11,5 @@ export interface Track {
     '150x150': string;
     '480x480': string;
   } | null;
-  user: User;
+  user: IUser;
 }
