@@ -14,7 +14,7 @@ export default function CompositionsList({ compositions }: ICompositionsList) {
   return (
     <div className={styles.compositions__container}>
       {compositions.map((composition) => (
-        <CompositionItem composition={composition} />
+        <CompositionItem key={composition.id} composition={composition} />
       ))}
     </div>
   );

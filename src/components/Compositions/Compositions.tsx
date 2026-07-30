@@ -1,10 +1,21 @@
+import { useState } from 'react';
 import { useFetchTracks } from '../../hooks/useFetchTracks';
 import CompositionsList from '../CompositionsList/CompositionsList';
 import PaginationButtons from '../PaginationButtons/PaginationButtons';
 import styles from './Compositions.module.css';
 
+const PAGE_SIZE = 12;
+
 export default function Compositions() {
   const { tracks, loading, error } = useFetchTracks();
+  const [page, setPage] = useState(0);
+
+  const totalPages = Math.ceil(tracks.length / PAGE_SIZE);
+  const pageTracks = tracks.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+
+  const goPrev = () => setPage((current) => Math.max(current - 1, 0));
+  const goNext = () =>
+    setPage((current) => Math.min(current + 1, Math.max(totalPages - 1, 0)));
 
   return (
     <section className={styles.compositions}>
@@ -13,8 +24,13 @@ export default function Compositions() {
       {error && <p>Error...</p>}
 
       <div className={styles.compositions__content}>
-        <CompositionsList compositions={tracks} />
-        <PaginationButtons />
+        <CompositionsList compositions={pageTracks} />
+        <PaginationButtons
+          onPrev={goPrev}
+          onNext={goNext}
+          hasPrev={page > 0}
+          hasNext={page < totalPages - 1}
+        />
       </div>
     </section>
   );
