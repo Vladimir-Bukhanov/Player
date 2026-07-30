@@ -1,11 +1,20 @@
+import type { ITrack } from '../../types/Track';
 import styles from './Compositions.module.css';
 
-export default function CardItem() {
+interface ICardItem {
+  composition: ITrack;
+}
+
+export default function CompositionItem({ composition }: ICardItem) {
   return (
     <div className={styles.composition__block}>
-      <img className={styles.composition__image} src="" alt="" />
-      <p className={styles.composition__title}></p>
-      <p className={styles.composition__author}></p>
+      <img
+        className={styles.composition__image}
+        src={composition.artwork?.['480x480']}
+        alt=""
+      />
+      <p className={styles.composition__title}>{composition.title}</p>
+      <p className={styles.composition__author}>{composition.user.name}</p>
       <svg
         width="16"
         height="16"
