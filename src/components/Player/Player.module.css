@@ -1,0 +1,55 @@
+.player__container {
+  width: 100%;
+  height: 213px;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+  background-image: url('../../assets/player-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.sort__player {
+  display: flex;
+  gap: 15px;
+  align-self: flex-end;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.sort__player label {
+  font-weight: 300;
+  font-size: 16px;
+  color: #393939;
+}
+
+.sort__player select {
+  appearance: none;
+  min-width: 150px;
+  background-color: var(--colors-light, #fefefe);
+  border-radius: 10px;
+  padding: 10px 8px 10px 16px;
+  box-shadow: 0px 4px 20px 0px #f1790033;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 500;
+  color: #252729;
+  border: none;
+}
+
+.player__title {
+  font-weight: 500;
+  font-size: 24px;
+  color: #121212;
+  margin-bottom: 10px;
+}
+
+audio {
+  max-width: 545px;
+  width: 100%;
+  height: 57px;
+}
