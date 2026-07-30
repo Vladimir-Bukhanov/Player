@@ -1,5 +1,6 @@
 import type { ITrack } from '../../types/Track';
 import styles from './CompositionItem.module.css';
+import play from '../../assets/play-btn.png';
 
 interface ICardItem {
   composition: ITrack;
@@ -11,18 +12,18 @@ export default function CompositionItem({ composition }: ICardItem) {
 
   return (
     <div className={styles.composition__block}>
-      {cover ? (
-        <img
-          className={styles.composition__image}
-          src={cover}
-          alt={composition.title}
-        />
-      ) : (
-        <div
-          className={styles.composition__imagePlaceholder}
-          aria-hidden
-        />
-      )}
+      <div className={styles.images__container}>
+        {cover ? (
+          <img
+            className={styles.composition__image}
+            src={cover}
+            alt={composition.title}
+          />
+        ) : (
+          <div className={styles.composition__imagePlaceholder} aria-hidden />
+        )}
+        <img src={play} alt="" className={styles.play__btn} />
+      </div>
       <p className={styles.composition__title}>{composition.title}</p>
       <p className={styles.composition__author}>{composition.user.name}</p>
       <svg
