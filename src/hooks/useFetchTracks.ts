@@ -17,7 +17,7 @@ export const useFetchTracks = () => {
         {
           params: {
             time: 'week',
-            app_name: 'MyReactTSAxiosApp',
+            app_name: 'MyApp',
           },
         },
       );
