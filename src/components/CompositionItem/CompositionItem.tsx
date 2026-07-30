@@ -6,13 +6,23 @@ interface ICardItem {
 }
 
 export default function CompositionItem({ composition }: ICardItem) {
+  const cover =
+    composition.artwork?.['480x480'] ?? composition.artwork?.['150x150'];
+
   return (
     <div className={styles.composition__block}>
-      <img
-        className={styles.composition__image}
-        src={composition.artwork?.['480x480']}
-        alt=""
-      />
+      {cover ? (
+        <img
+          className={styles.composition__image}
+          src={cover}
+          alt={composition.title}
+        />
+      ) : (
+        <div
+          className={styles.composition__imagePlaceholder}
+          aria-hidden
+        />
+      )}
       <p className={styles.composition__title}>{composition.title}</p>
       <p className={styles.composition__author}>{composition.user.name}</p>
       <svg
