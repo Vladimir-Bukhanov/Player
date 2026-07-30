@@ -1,6 +1,31 @@
 .compositions__container {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, 193px);
   gap: 24px;
+  justify-content: center;
   width: 100%;
+}
+
+@media (max-width: 1200px) {
+  .compositions__container {
+    grid-template-columns: repeat(3, 193px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .compositions__container {
+    grid-template-columns: repeat(4, 193px);
+  }
+}
+
+@media (max-width: 900px) {
+  .compositions__container {
+    grid-template-columns: repeat(3, 193px);
+  }
+}
+
+@media (max-width: 680px) {
+  .compositions__container {
+    grid-template-columns: repeat(2, 167px);
+  }
 }

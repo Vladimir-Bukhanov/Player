@@ -1,6 +1,6 @@
 .app {
   display: flex;
-  align-items: flex-start;
+  align-items: stretch;
   min-height: 100%;
 }
 

@@ -30,6 +30,7 @@
 .compositions__stack {
   display: flex;
   flex-direction: column;
-  width: 844px;
+  width: 100%;
+  max-width: 844px;
   gap: 24px;
 }
