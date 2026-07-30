@@ -16,6 +16,7 @@ export default function CompositionItem({ composition }: ICardItem) {
       <p className={styles.composition__title}>{composition.title}</p>
       <p className={styles.composition__author}>{composition.user.name}</p>
       <svg
+        className={styles.favoriteIcon}
         width="16"
         height="16"
         viewBox="0 0 16 16"

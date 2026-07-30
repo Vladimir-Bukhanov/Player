@@ -7,7 +7,7 @@ interface ICompositionsList {
 }
 
 export default function CompositionsList({ compositions }: ICompositionsList) {
-  if (compositions.length === 0) {
+  if (compositions && compositions.length === 0) {
     return <p>Not Found</p>;
   }
 

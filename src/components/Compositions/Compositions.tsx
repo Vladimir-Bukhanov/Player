@@ -4,14 +4,17 @@ import CompositionsList from '../CompositionsList/CompositionsList';
 import PaginationButtons from '../PaginationButtons/PaginationButtons';
 import styles from './Compositions.module.css';
 
-const PAGE_SIZE = 12;
+const PAGE_SIZE = 8;
 
 export default function Compositions() {
   const { tracks, loading, error } = useFetchTracks();
   const [page, setPage] = useState(0);
 
   const totalPages = Math.ceil(tracks.length / PAGE_SIZE);
-  const pageTracks = tracks.slice(page * PAGE_SIZE, page * PAGE_SIZE + PAGE_SIZE);
+  const pageTracks = tracks.slice(
+    page * PAGE_SIZE,
+    page * PAGE_SIZE + PAGE_SIZE,
+  );
 
   const goPrev = () => setPage((current) => Math.max(current - 1, 0));
   const goNext = () =>
@@ -24,7 +27,9 @@ export default function Compositions() {
       {error && <p>Error...</p>}
 
       <div className={styles.compositions__content}>
-        <CompositionsList compositions={pageTracks} />
+        <div className={styles.compositions__list}>
+          <CompositionsList compositions={pageTracks} />
+        </div>
         <PaginationButtons
           onPrev={goPrev}
           onNext={goNext}

@@ -22,12 +22,13 @@
   color: var(--Neutral-300, #898989);
 }
 
-svg {
+.searchIcon {
   margin-right: 12px;
   pointer-events: none;
+  flex-shrink: 0;
 }
 
-.search__container:has(.search__input:focus) path {
+.search__container:has(.search__input:focus) .searchIcon path {
   fill: var(--Neutral-300, #6e6e6e);
 }
 

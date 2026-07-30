@@ -33,8 +33,19 @@
   color: var(--Neutral-300, #6e6e6e);
 }
 
-.navbar__link svg path {
+.icon {
+  display: block;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.icon path {
   stroke: #6e6e6e;
+}
+
+.iconFill path {
+  fill: #6e6e6e;
+  stroke: none;
 }
 
 .activeLink {
@@ -43,6 +54,11 @@
   color: #fff;
 }
 
-.activeLink svg path {
+.activeLink .icon path {
   stroke: white;
+}
+
+.activeLink .iconFill path {
+  fill: white;
+  stroke: none;
 }

@@ -7,6 +7,7 @@ export default function SearchTerm() {
   return (
     <div className={styles.search__container}>
       <svg
+        className={styles.searchIcon}
         width="24"
         height="24"
         viewBox="0 0 24 24"

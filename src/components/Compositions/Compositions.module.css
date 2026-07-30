@@ -19,3 +19,11 @@
   min-height: 0;
   width: 100%;
 }
+
+.compositions__list {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 0;
+}

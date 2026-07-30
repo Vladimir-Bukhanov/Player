@@ -1,7 +1,6 @@
 .pagination__container {
   display: flex;
   gap: 12px;
-  margin-top: auto;
   align-self: flex-end;
 }
 
