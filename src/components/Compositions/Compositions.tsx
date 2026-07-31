@@ -16,6 +16,13 @@ type CompositionsProps = {
 export default function Compositions({ sortBy }: CompositionsProps) {
   const { tracks, loading, error } = useFetchTracks();
   const [page, setPage] = useState(0);
+  const [prevSortBy, setPrevSortBy] = useState(sortBy);
+
+  if (sortBy !== prevSortBy) {
+    setPrevSortBy(sortBy);
+    setPage(0);
+  }
+
   const sortedTracks = sortBy ? sortTracks(tracks, sortBy) : tracks;
 
   const totalPages = Math.ceil(sortedTracks.length / PAGE_SIZE);
