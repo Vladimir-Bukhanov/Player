@@ -3,6 +3,7 @@ import { useFetchTracks } from '../../hooks/useFetchTracks';
 import type { SortBy } from '../../utils/sortTracks';
 import Compositions from '../Compositions/Compositions';
 import Player from '../Player/Player';
+import Recommended from '../Recommended/Recommended';
 import SearchTerm from '../SearchTerm/SearchTerm';
 import styles from './MainContent.module.css';
 
@@ -23,6 +24,7 @@ export default function MainContent() {
           sortBy={sortBy}
           searchQuery={searchQuery}
         />
+        <Recommended tracks={tracks} />
       </div>
     </section>
   );
