@@ -17,6 +17,13 @@
 
 .composition__block_recommended {
   width: 204px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 680px) {
+  .composition__block_recommended {
+    width: 180px;
+  }
 }
 
 .composition__block_recommended .images__container {
