@@ -1,0 +1,19 @@
+.recommended {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.recommended__title {
+  font-weight: 500;
+  font-size: 24px;
+  color: #121212;
+  margin-bottom: 24px;
+}
+
+.recommended__compositions {
+  display: flex;
+  width: 100%;
+  gap: 24px;
+}
