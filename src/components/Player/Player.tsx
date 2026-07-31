@@ -2,14 +2,20 @@ import { useEffect, useRef } from 'react';
 import CustomSelect from '../CustomSelect/CustomSelect';
 import { usePlayerContext } from '../../hooks/usePlayer';
 import { getTrackStreamUrl } from '../../utils/getTrackStreamUrl';
+import type { SortBy } from '../../utils/sortTracks';
 import styles from './Player.module.css';
 
-const SORT_OPTIONS = [
+const SORT_OPTIONS: { value: SortBy; label: string }[] = [
   { value: 'popular', label: 'popular' },
   { value: 'recent', label: 'recent' },
 ];
 
-export default function Player() {
+type PlayerProps = {
+  sortBy: SortBy | null;
+  onSortChange: (sortBy: SortBy) => void;
+};
+
+export default function Player({ sortBy, onSortChange }: PlayerProps) {
   const { currentTrack, isPlaying, setPlaying } = usePlayerContext();
   const audioRef = useRef<HTMLAudioElement>(null);
   const ignoreEventsRef = useRef(false);
@@ -48,7 +54,12 @@ export default function Player() {
     <div className={styles.player__container}>
       <div className={styles.sort__player}>
         <span className={styles.sort__label}>Sort by</span>
-        <CustomSelect options={SORT_OPTIONS} placeholder="Select Item" />
+        <CustomSelect
+          options={SORT_OPTIONS}
+          placeholder="Select Item"
+          value={sortBy ?? ''}
+          onChange={(value) => onSortChange(value as SortBy)}
+        />
       </div>
       <div className={styles.composition}>
         <p className={styles.player__title}>

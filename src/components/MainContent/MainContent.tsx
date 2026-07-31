@@ -12,7 +12,7 @@ export default function MainContent() {
     <section>
       <div className={styles.mainContent__container}>
         <SearchTerm />
-        <Player />
+        <Player sortBy={sortBy} onSortChange={setSortBy} />
         <Compositions />
       </div>
     </section>
