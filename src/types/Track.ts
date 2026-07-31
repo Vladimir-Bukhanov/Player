@@ -12,4 +12,6 @@ export interface ITrack {
     '480x480': string;
   } | null;
   user: IUser;
+  play_count: number;
+  release_date: string | null;
 }
