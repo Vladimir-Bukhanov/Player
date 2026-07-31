@@ -8,11 +8,19 @@ interface IPlayerProvider {
 
 export const PlayerProvider = ({ children }: IPlayerProvider) => {
   const [currentTrack, setCurrentTrack] = useState<ITrack | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
 
-  const playTrack = (track: ITrack) => setCurrentTrack(track);
+  const playTrack = (track: ITrack) => {
+    setCurrentTrack(track);
+    setIsPlaying(true);
+  };
+
+  const stopTrack = () => setIsPlaying(false);
 
   return (
-    <PlayerContext.Provider value={{ currentTrack, playTrack }}>
+    <PlayerContext.Provider
+      value={{ currentTrack, isPlaying, playTrack, stopTrack }}
+    >
       {children}
     </PlayerContext.Provider>
   );
