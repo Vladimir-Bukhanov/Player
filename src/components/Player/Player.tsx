@@ -10,8 +10,9 @@ const SORT_OPTIONS = [
 ];
 
 export default function Player() {
-  const { currentTrack, isPlaying, stopTrack } = usePlayerContext();
+  const { currentTrack, isPlaying, setPlaying } = usePlayerContext();
   const audioRef = useRef<HTMLAudioElement>(null);
+  const ignoreEventsRef = useRef(false);
 
   const streamUrl = currentTrack
     ? getTrackStreamUrl(currentTrack.id)
@@ -26,12 +27,22 @@ export default function Player() {
     const audio = audioRef.current;
     if (!audio) return;
 
+    ignoreEventsRef.current = true;
+
     if (isPlaying && streamUrl) {
-      void audio.play();
+      void audio.play().finally(() => {
+        ignoreEventsRef.current = false;
+      });
     } else {
       audio.pause();
+      ignoreEventsRef.current = false;
     }
   }, [isPlaying, streamUrl]);
+
+  const syncPlaying = (playing: boolean) => {
+    if (ignoreEventsRef.current) return;
+    setPlaying(playing);
+  };
 
   return (
     <div className={styles.player__container}>
@@ -49,7 +60,9 @@ export default function Player() {
           ref={audioRef}
           controls
           src={streamUrl}
-          onEnded={stopTrack}
+          onPlay={() => syncPlaying(true)}
+          onPause={() => syncPlaying(false)}
+          onEnded={() => syncPlaying(false)}
         />
       </div>
     </div>

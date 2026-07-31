@@ -6,6 +6,7 @@ interface IPlayerContext {
   isPlaying: boolean;
   playTrack: (track: ITrack) => void;
   stopTrack: () => void;
+  setPlaying: (playing: boolean) => void;
 }
 
 export const PlayerContext = createContext<IPlayerContext>({
@@ -13,4 +14,5 @@ export const PlayerContext = createContext<IPlayerContext>({
   isPlaying: false,
   playTrack: () => {},
   stopTrack: () => {},
+  setPlaying: () => {},
 });

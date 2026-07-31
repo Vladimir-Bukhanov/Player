@@ -17,9 +17,11 @@ export const PlayerProvider = ({ children }: IPlayerProvider) => {
 
   const stopTrack = () => setIsPlaying(false);
 
+  const setPlaying = (playing: boolean) => setIsPlaying(playing);
+
   return (
     <PlayerContext.Provider
-      value={{ currentTrack, isPlaying, playTrack, stopTrack }}
+      value={{ currentTrack, isPlaying, playTrack, stopTrack, setPlaying }}
     >
       {children}
     </PlayerContext.Provider>
