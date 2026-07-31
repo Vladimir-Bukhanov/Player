@@ -3,6 +3,7 @@ import { useFetchTracks } from '../../hooks/useFetchTracks';
 import CompositionsList from '../CompositionsList/CompositionsList';
 import PaginationButtons from '../PaginationButtons/PaginationButtons';
 import styles from './Compositions.module.css';
+import Loader from '../Loader/Loader';
 
 const PAGE_SIZE = 8;
 
@@ -23,7 +24,7 @@ export default function Compositions() {
   return (
     <section className={styles.compositions}>
       <p className={styles.compositions__title}>Search results</p>
-      {loading && <p>Loading...</p>}
+      {loading && <Loader />}
       {error && <p>Error...</p>}
 
       <div className={styles.compositions__content}>

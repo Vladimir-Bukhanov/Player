@@ -7,10 +7,6 @@ interface ICompositionsList {
 }
 
 export default function CompositionsList({ compositions }: ICompositionsList) {
-  if (compositions && compositions.length === 0) {
-    return <p>Not Found</p>;
-  }
-
   return (
     <div className={styles.compositions__container}>
       {compositions.map((composition) => (
