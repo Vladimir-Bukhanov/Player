@@ -5,9 +5,13 @@ import play from '../../assets/play.png';
 
 interface ICardItem {
   composition: ITrack;
+  variant?: 'default' | 'recommended';
 }
 
-export default function CompositionItem({ composition }: ICardItem) {
+export default function CompositionItem({
+  composition,
+  variant = 'default',
+}: ICardItem) {
   const { currentTrack, isPlaying, playTrack, stopTrack } = usePlayerContext();
   const cover =
     composition.artwork?.['480x480'] ?? composition.artwork?.['150x150'];
@@ -15,7 +19,13 @@ export default function CompositionItem({ composition }: ICardItem) {
   const isCurrentPlaying = isPlaying && currentTrack?.id === composition.id;
 
   return (
-    <div className={styles.composition__block}>
+    <div
+      className={
+        variant === 'recommended'
+          ? `${styles.composition__block} ${styles.composition__block_recommended}`
+          : styles.composition__block
+      }
+    >
       <div className={styles.images__container}>
         {cover ? (
           <img

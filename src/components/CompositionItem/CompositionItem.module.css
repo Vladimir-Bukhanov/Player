@@ -15,6 +15,18 @@
   }
 }
 
+.composition__block_recommended {
+  width: 204px;
+}
+
+.composition__block_recommended .images__container {
+  height: 170px;
+}
+
+.composition__block_recommended .composition__imagePlaceholder {
+  height: 80px;
+}
+
 .images__container {
   width: 100%;
   height: 91px;
