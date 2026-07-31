@@ -30,3 +30,9 @@
   border: 1px solid #f17900;
   color: #f17900;
 }
+
+@media (max-width: 680px) {
+  .pagination__container {
+    align-self: center;
+  }
+}
