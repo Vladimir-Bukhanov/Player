@@ -7,6 +7,7 @@ import styles from './MainContent.module.css';
 
 export default function MainContent() {
   const [sortBy, setSortBy] = useState<SortBy | null>(null);
+  const [searchQuery, setSearchQuery] = useState<string>('');
 
   return (
     <section>
