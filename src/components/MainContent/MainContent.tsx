@@ -13,7 +13,7 @@ export default function MainContent() {
       <div className={styles.mainContent__container}>
         <SearchTerm />
         <Player sortBy={sortBy} onSortChange={setSortBy} />
-        <Compositions />
+        <Compositions sortBy={sortBy} />
       </div>
     </section>
   );
