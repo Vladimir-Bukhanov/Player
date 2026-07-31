@@ -7,12 +7,12 @@ import styles from './MainContent.module.css';
 
 export default function MainContent() {
   const [sortBy, setSortBy] = useState<SortBy | null>(null);
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchQuery, setSearchQuery] = useState('');
 
   return (
     <section>
       <div className={styles.mainContent__container}>
-        <SearchTerm />
+        <SearchTerm value={searchQuery} onChange={setSearchQuery} />
         <Player sortBy={sortBy} onSortChange={setSortBy} />
         <Compositions sortBy={sortBy} />
       </div>

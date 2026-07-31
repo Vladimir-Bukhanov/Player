@@ -1,9 +1,11 @@
-import { useState } from 'react';
 import styles from './SearchTerm.module.css';
 
-export default function SearchTerm() {
-  const [value, setValue] = useState('');
+type SearchTermProps = {
+  value: string;
+  onChange: (value: string) => void;
+};
 
+export default function SearchTerm({ value, onChange }: SearchTermProps) {
   return (
     <div className={styles.search__container}>
       <svg
@@ -22,7 +24,7 @@ export default function SearchTerm() {
       <input
         type="text"
         value={value}
-        onChange={(e) => setValue(e.target.value)}
+        onChange={(e) => onChange(e.target.value)}
         placeholder="Search artist, title, album"
         className={styles.search__input}
       />
@@ -31,7 +33,7 @@ export default function SearchTerm() {
           type="button"
           className={styles.delete__button}
           aria-label="Clear search"
-          onClick={() => setValue('')}
+          onClick={() => onChange('')}
         />
       )}
     </div>
