@@ -8,7 +8,7 @@ export default function Footer() {
         <div className={styles.footer__about_us}>
           <a href="#">
             <img
-              className={styles.footer__image}
+              className={styles.footer__logo}
               src={footerLogo}
               alt="Mondsenfy"
               width="174"
@@ -16,7 +16,7 @@ export default function Footer() {
               loading="lazy"
             />
           </a>
-          <p className={styles.about_us_text}>
+          <p>
             We have sounds that capture every mood and inspire every vision.
             From soothing melodies to electrifying beats.
           </p>
@@ -24,30 +24,28 @@ export default function Footer() {
         <div className={styles.footer__info}>
           <div className={styles.footer__info_block}>
             <p className={styles.footer__info_title}>Company</p>
-            <p className={styles.footer__info_item}>About</p>
-            <p className={styles.footer__info_item}>Features</p>
+            <p>About</p>
+            <p>Features</p>
           </div>
           <div className={styles.footer__info_block}>
             <p className={styles.footer__info_title}>Help</p>
-            <p className={styles.footer__info_item}>Customer Support</p>
-            <p className={styles.footer__info_item}>Delivery Details</p>
+            <p>Customer Support</p>
+            <p>Delivery Details</p>
           </div>
           <div className={styles.footer__info_block}>
             <p className={styles.footer__info_title}>FAQ</p>
-            <p className={styles.footer__info_item}>Account</p>
-            <p className={styles.footer__info_item}>Manage Deliveries</p>
+            <p>Account</p>
+            <p>Manage Deliveries</p>
           </div>
           <div className={styles.footer__info_block}>
             <p className={styles.footer__info_title}>Resources</p>
-            <p className={styles.footer__info_item}>Free eBooks</p>
-            <p className={styles.footer__info_item}>Development Tutorial</p>
+            <p>Free eBooks</p>
+            <p>Development Tutorial</p>
           </div>
         </div>
       </div>
       <div className={styles.footer__contacts}>
-        <p className={styles.footer__author}>
-          Modsenfy © 2000-2025, All Rights Reserved
-        </p>
+        <p>Modsenfy © 2000-2025, All Rights Reserved</p>
         <div className={styles.contact__us}>
           <p className={styles.contact__us_text}>Contact us</p>
           <svg
