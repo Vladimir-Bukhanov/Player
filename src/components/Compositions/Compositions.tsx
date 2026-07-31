@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useFetchTracks } from '../../hooks/useFetchTracks';
+import type { ITrack } from '../../types/Track';
 import { filterTracks } from '../../utils/filterTracks';
 import { sortTracks, type SortBy } from '../../utils/sortTracks';
 import CompositionsList from '../CompositionsList/CompositionsList';
@@ -11,15 +11,20 @@ import ErrorMessage from '../ErrorMessage/ErrorMessage';
 const PAGE_SIZE = 8;
 
 type CompositionsProps = {
+  tracks: ITrack[];
+  loading: boolean;
+  error: string | null;
   sortBy: SortBy | null;
   searchQuery: string;
 };
 
 export default function Compositions({
+  tracks,
+  loading,
+  error,
   sortBy,
   searchQuery,
 }: CompositionsProps) {
-  const { tracks, loading, error } = useFetchTracks();
   const [page, setPage] = useState(0);
   const [prevSortBy, setPrevSortBy] = useState(sortBy);
   const [prevSearchQuery, setPrevSearchQuery] = useState(searchQuery);
