@@ -1,16 +1,18 @@
 import type { ITrack } from '../../types/Track';
 import styles from './CompositionItem.module.css';
-import play from '../../assets/play-btn.png';
 import { usePlayerContext } from '../../hooks/usePlayer';
+import play from '../../assets/play.png';
 
 interface ICardItem {
   composition: ITrack;
 }
 
 export default function CompositionItem({ composition }: ICardItem) {
-  const { playTrack } = usePlayerContext();
+  const { currentTrack, isPlaying, playTrack, stopTrack } = usePlayerContext();
   const cover =
     composition.artwork?.['480x480'] ?? composition.artwork?.['150x150'];
+
+  const isCurrentPlaying = isPlaying && currentTrack?.id === composition.id;
 
   return (
     <div className={styles.composition__block}>
@@ -26,11 +28,48 @@ export default function CompositionItem({ composition }: ICardItem) {
         )}
         <button
           type="button"
-          className={styles.play__btn}
-          aria-label={`Play ${composition.title}`}
-          onClick={() => playTrack(composition)}
+          className={
+            isCurrentPlaying
+              ? `${styles.play__btn} ${styles.play__btn_pause}`
+              : styles.play__btn
+          }
+          aria-label={
+            isCurrentPlaying
+              ? `Stop ${composition.title}`
+              : `Play ${composition.title}`
+          }
+          onClick={() =>
+            isCurrentPlaying ? stopTrack() : playTrack(composition)
+          }
         >
-          <img src={play} alt="" />
+          {isCurrentPlaying ? (
+            <>
+              <svg
+                className={styles.pauseIcon}
+                width="4"
+                height="14"
+                viewBox="0 0 4 11"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden
+              >
+                <rect width="3.375" height="12" rx="1.6875" fill="#e6e2e2" />
+              </svg>
+              <svg
+                className={styles.pauseIcon}
+                width="4"
+                height="14"
+                viewBox="0 0 4 11"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden
+              >
+                <rect width="3.375" height="12" rx="1.6875" fill="#e6e2e2" />
+              </svg>
+            </>
+          ) : (
+            <img src={play} alt="" />
+          )}
         </button>
       </div>
       <p className={styles.composition__title}>{composition.title}</p>

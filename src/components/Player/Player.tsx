@@ -10,7 +10,7 @@ const SORT_OPTIONS = [
 ];
 
 export default function Player() {
-  const { currentTrack } = usePlayerContext();
+  const { currentTrack, isPlaying, stopTrack } = usePlayerContext();
   const audioRef = useRef<HTMLAudioElement>(null);
 
   const streamUrl = currentTrack
@@ -19,10 +19,19 @@ export default function Player() {
 
   useEffect(() => {
     if (!audioRef.current || !streamUrl) return;
-
     audioRef.current.load();
-    void audioRef.current.play();
   }, [streamUrl]);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    if (isPlaying && streamUrl) {
+      void audio.play();
+    } else {
+      audio.pause();
+    }
+  }, [isPlaying, streamUrl]);
 
   return (
     <div className={styles.player__container}>
@@ -36,7 +45,12 @@ export default function Player() {
             ? `${currentTrack.title} — ${currentTrack.user.name}`
             : 'Select a track to listen to'}
         </p>
-        <audio ref={audioRef} controls src={streamUrl} />
+        <audio
+          ref={audioRef}
+          controls
+          src={streamUrl}
+          onEnded={stopTrack}
+        />
       </div>
     </div>
   );

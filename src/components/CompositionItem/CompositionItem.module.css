@@ -64,9 +64,22 @@
   padding: 0;
   border: none;
   background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   cursor: pointer;
 }
 
-.play__btn img {
+.play__btn_pause {
+  width: 36px;
+  height: 36px;
+  gap: 2px;
+  border-radius: 50%;
+  background: #121212;
+  opacity: 0.5;
+}
+
+.play__btn img,
+.pauseIcon {
   display: block;
 }
