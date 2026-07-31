@@ -57,15 +57,19 @@ export default function Compositions({
 
       <div className={styles.compositions__content}>
         <div className={styles.compositions__list}>
-          <div className={styles.compositions__stack}>
-            <CompositionsList compositions={pageTracks} />
-            <PaginationButtons
-              onPrev={goPrev}
-              onNext={goNext}
-              hasPrev={page > 0}
-              hasNext={page < totalPages - 1}
-            />
-          </div>
+          {!loading && !error && sortedTracks.length === 0 ? (
+            <p>Not Found</p>
+          ) : (
+            <div className={styles.compositions__stack}>
+              <CompositionsList compositions={pageTracks} />
+              <PaginationButtons
+                onPrev={goPrev}
+                onNext={goNext}
+                hasPrev={page > 0}
+                hasNext={page < totalPages - 1}
+              />
+            </div>
+          )}
         </div>
       </div>
     </section>
