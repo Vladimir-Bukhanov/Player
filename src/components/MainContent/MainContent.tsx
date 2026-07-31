@@ -14,7 +14,7 @@ export default function MainContent() {
       <div className={styles.mainContent__container}>
         <SearchTerm value={searchQuery} onChange={setSearchQuery} />
         <Player sortBy={sortBy} onSortChange={setSortBy} />
-        <Compositions sortBy={sortBy} />
+        <Compositions sortBy={sortBy} searchQuery={searchQuery} />
       </div>
     </section>
   );

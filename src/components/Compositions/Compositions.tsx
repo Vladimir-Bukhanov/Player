@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useFetchTracks } from '../../hooks/useFetchTracks';
+import { filterTracks } from '../../utils/filterTracks';
 import { sortTracks, type SortBy } from '../../utils/sortTracks';
 import CompositionsList from '../CompositionsList/CompositionsList';
 import PaginationButtons from '../PaginationButtons/PaginationButtons';
@@ -11,19 +12,32 @@ const PAGE_SIZE = 8;
 
 type CompositionsProps = {
   sortBy: SortBy | null;
+  searchQuery: string;
 };
 
-export default function Compositions({ sortBy }: CompositionsProps) {
+export default function Compositions({
+  sortBy,
+  searchQuery,
+}: CompositionsProps) {
   const { tracks, loading, error } = useFetchTracks();
   const [page, setPage] = useState(0);
   const [prevSortBy, setPrevSortBy] = useState(sortBy);
+  const [prevSearchQuery, setPrevSearchQuery] = useState(searchQuery);
 
   if (sortBy !== prevSortBy) {
     setPrevSortBy(sortBy);
     setPage(0);
   }
 
-  const sortedTracks = sortBy ? sortTracks(tracks, sortBy) : tracks;
+  if (searchQuery !== prevSearchQuery) {
+    setPrevSearchQuery(searchQuery);
+    setPage(0);
+  }
+
+  const filteredTracks = filterTracks(tracks, searchQuery);
+  const sortedTracks = sortBy
+    ? sortTracks(filteredTracks, sortBy)
+    : filteredTracks;
 
   const totalPages = Math.ceil(sortedTracks.length / PAGE_SIZE);
   const pageTracks = sortedTracks.slice(
