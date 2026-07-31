@@ -4,6 +4,7 @@ import CompositionsList from '../CompositionsList/CompositionsList';
 import PaginationButtons from '../PaginationButtons/PaginationButtons';
 import styles from './Compositions.module.css';
 import Loader from '../Loader/Loader';
+import ErrorMessage from '../ErrorMessage/ErrorMessage';
 
 const PAGE_SIZE = 8;
 
@@ -25,7 +26,7 @@ export default function Compositions() {
     <section className={styles.compositions}>
       <p className={styles.compositions__title}>Search results</p>
       {loading && <Loader />}
-      {error && <p>Error...</p>}
+      {error && <ErrorMessage message={error} />}
 
       <div className={styles.compositions__content}>
         <div className={styles.compositions__list}>
