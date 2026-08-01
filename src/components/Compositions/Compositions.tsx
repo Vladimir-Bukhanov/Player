@@ -67,23 +67,32 @@ export default function Compositions({
   return (
     <section className={styles.compositions}>
       <p className={styles.compositions__title}>{title}</p>
-      {loading && <Loader />}
       {error && <ErrorMessage message={error} />}
 
       <div className={styles.compositions__content}>
-        <div className={styles.compositions__list}>
-          {!loading && !error && sortedTracks.length === 0 ? (
+        <div
+          className={
+            loading || (!error && sortedTracks.length === 0)
+              ? `${styles.compositions__list} ${styles.compositions__list_centered}`
+              : styles.compositions__list
+          }
+        >
+          {loading ? (
+            <Loader />
+          ) : !error && sortedTracks.length === 0 ? (
             <h1 className={styles.empty}>{emptyMessage}</h1>
           ) : (
-            <div className={styles.compositions__stack}>
-              <CompositionsList compositions={pageTracks} />
-              <PaginationButtons
-                onPrev={goPrev}
-                onNext={goNext}
-                hasPrev={currentPage > 0}
-                hasNext={currentPage < totalPages - 1}
-              />
-            </div>
+            !error && (
+              <div className={styles.compositions__stack}>
+                <CompositionsList compositions={pageTracks} />
+                <PaginationButtons
+                  onPrev={goPrev}
+                  onNext={goNext}
+                  hasPrev={currentPage > 0}
+                  hasNext={currentPage < totalPages - 1}
+                />
+              </div>
+            )
           )}
         </div>
       </div>

@@ -28,6 +28,10 @@
   min-height: 0;
 }
 
+.compositions__list_centered {
+  align-items: center;
+}
+
 .compositions__stack {
   display: flex;
   flex-direction: column;
