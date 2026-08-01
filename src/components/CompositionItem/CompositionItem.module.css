@@ -76,6 +76,14 @@
   cursor: pointer;
 }
 
+.favorite {
+  fill: #f17900;
+}
+
+.favorite path {
+  stroke: #f17900;
+}
+
 .play__btn {
   position: absolute;
   bottom: 10px;

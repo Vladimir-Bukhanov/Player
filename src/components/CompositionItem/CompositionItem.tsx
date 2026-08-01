@@ -2,6 +2,8 @@ import type { ITrack } from '../../types/Track';
 import styles from './CompositionItem.module.css';
 import { usePlayerContext } from '../../hooks/usePlayer';
 import play from '../../assets/play.png';
+import { useActions } from '../../hooks/useActions';
+import { useFavorites } from '../../hooks/useFavorites';
 
 interface ICardItem {
   composition: ITrack;
@@ -17,6 +19,11 @@ export default function CompositionItem({
     composition.artwork?.['480x480'] ?? composition.artwork?.['150x150'];
 
   const isCurrentPlaying = isPlaying && currentTrack?.id === composition.id;
+
+  const favoriteTracks = useFavorites();
+  const { toggleFavorites } = useActions();
+
+  const isFavorite = favoriteTracks.some((t) => t.id === composition.id);
 
   return (
     <div
@@ -85,7 +92,12 @@ export default function CompositionItem({
       <p className={styles.composition__title}>{composition.title}</p>
       <p className={styles.composition__author}>{composition.user.name}</p>
       <svg
-        className={styles.favoriteIcon}
+        onClick={() => toggleFavorites(composition)}
+        className={
+          isFavorite
+            ? `${styles.favoriteIcon} ${styles.favorite}`
+            : styles.favoriteIcon
+        }
         width="16"
         height="16"
         viewBox="0 0 16 16"
