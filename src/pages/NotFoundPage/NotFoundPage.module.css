@@ -1,0 +1,15 @@
+.notFound {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 500px;
+  width: 100%;
+}
+
+.notFound__title {
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 40px;
+  text-align: center;
+}
