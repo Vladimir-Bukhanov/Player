@@ -63,7 +63,7 @@ export default function Compositions({
       <div className={styles.compositions__content}>
         <div className={styles.compositions__list}>
           {!loading && !error && sortedTracks.length === 0 ? (
-            <p>Not Found</p>
+            <h1 className={styles.not__found}>Not Found</h1>
           ) : (
             <div className={styles.compositions__stack}>
               <CompositionsList compositions={pageTracks} />

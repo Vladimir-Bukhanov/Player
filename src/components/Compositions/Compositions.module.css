@@ -1,5 +1,6 @@
 .compositions {
   width: 100%;
+  min-height: 500px;
   display: flex;
   flex-direction: column;
 }
@@ -33,4 +34,13 @@
   width: 100%;
   max-width: 844px;
   gap: 24px;
+}
+
+.not__found {
+  font-family: Inter;
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 40px;
+  text-align: center;
+  align-self: center;
 }

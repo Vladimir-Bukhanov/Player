@@ -7,7 +7,6 @@ export default function FavoritesPage() {
       children={
         <>
           <LiveMusic></LiveMusic>
-          <h1>Favorites page</h1>
         </>
       }
     />
