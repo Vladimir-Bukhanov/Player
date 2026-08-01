@@ -1,4 +1,4 @@
-.app {
+.app__body {
   display: flex;
   align-items: stretch;
   min-height: 100%;
@@ -10,7 +10,7 @@
 }
 
 @media (max-width: 1024px) {
-  .app {
+  .app__body {
     flex-direction: column;
   }
 

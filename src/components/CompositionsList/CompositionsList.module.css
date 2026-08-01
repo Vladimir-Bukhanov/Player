@@ -14,7 +14,7 @@
 
 @media (max-width: 1024px) {
   .compositions__container {
-    grid-template-columns: repeat(4, 193px);
+    grid-template-columns: repeat(3, 193px);
   }
 }
 
