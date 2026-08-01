@@ -1,20 +1,20 @@
-.app__body {
+.layout__body {
   display: flex;
   align-items: stretch;
   min-height: 100%;
 }
 
-.content {
+.layout__content {
   flex: 1;
   min-width: 0;
 }
 
 @media (max-width: 1024px) {
-  .app__body {
+  .layout__body {
     flex-direction: column;
   }
 
-  .content {
+  .layout__content {
     width: 100%;
   }
 }
