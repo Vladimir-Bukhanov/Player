@@ -2,11 +2,11 @@ import Footer from '../Footer/Footer';
 import Header from '../Header/Header';
 import styles from './Layout.module.css';
 
-type LayoutBodyProps = {
+type LayoutProps = {
   children: React.ReactNode;
 };
 
-export default function LayoutBody({ children }: LayoutBodyProps) {
+export default function Layout({ children }: LayoutProps) {
   return (
     <>
       <div className={styles.layout__body}>
