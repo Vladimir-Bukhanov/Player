@@ -4,7 +4,7 @@ import axios, { AxiosError } from 'axios';
 
 export const useFetchTracks = () => {
   const [tracks, setTracks] = useState<ITrack[]>([]);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   const fetchTracks = async () => {
