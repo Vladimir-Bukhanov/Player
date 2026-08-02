@@ -1,9 +1,10 @@
+import { useState } from 'react';
 import type { ITrack } from '../../types/Track';
 import styles from './CompositionItem.module.css';
 import { usePlayerContext } from '../../hooks/usePlayer';
 import play from '../../assets/play.png';
 import { useActions } from '../../hooks/useActions';
-import { useFavorites } from '../../hooks/useFavorites';
+import { useIsFavorite } from '../../hooks/useFavorites';
 
 interface ICardItem {
   composition: ITrack;
@@ -17,13 +18,13 @@ export default function CompositionItem({
   const { currentTrack, isPlaying, playTrack, stopTrack } = usePlayerContext();
   const cover =
     composition.artwork?.['480x480'] ?? composition.artwork?.['150x150'];
+  const [coverFailed, setCoverFailed] = useState(false);
 
   const isCurrentPlaying = isPlaying && currentTrack?.id === composition.id;
-
-  const favoriteTracks = useFavorites();
+  const isFavorite = useIsFavorite(composition.id);
   const { toggleFavorites } = useActions();
 
-  const isFavorite = favoriteTracks.some((t) => t.id === composition.id);
+  const showCover = Boolean(cover) && !coverFailed;
 
   return (
     <div
@@ -34,11 +35,13 @@ export default function CompositionItem({
       }
     >
       <div className={styles.images__container}>
-        {cover ? (
+        {showCover ? (
           <img
             className={styles.composition__image}
             src={cover}
             alt={composition.title}
+            loading="lazy"
+            onError={() => setCoverFailed(true)}
           />
         ) : (
           <div className={styles.composition__imagePlaceholder} aria-hidden />
