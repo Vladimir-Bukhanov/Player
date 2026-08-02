@@ -23,7 +23,6 @@ export const useFetchTracks = () => {
       );
 
       setTracks(tracksResponse.data.data);
-      setLoading(false);
     } catch (err) {
       const error = err as AxiosError;
       setError(error.message || 'Failed to fetch tracks');
