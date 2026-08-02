@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDebouncedValue } from '../hooks/useDebouncedValue';
 import { useFavorites } from '../hooks/useFavorites';
 import Compositions from '../components/Compositions/Compositions';
 import compositionsStyles from '../components/Compositions/Compositions.module.css';
@@ -9,7 +10,8 @@ import SearchTerm from '../components/SearchTerm/SearchTerm';
 import styles from '../components/MainContent/MainContent.module.css';
 
 export default function FavoritesPage() {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchInput, setSearchInput] = useState('');
+  const searchQuery = useDebouncedValue(searchInput);
   const favoriteTracks = useFavorites();
 
   return (
@@ -28,7 +30,7 @@ export default function FavoritesPage() {
               </div>
             ) : (
               <div className={styles.mainContent__container}>
-                <SearchTerm value={searchQuery} onChange={setSearchQuery} />
+                <SearchTerm value={searchInput} onChange={setSearchInput} />
                 <Player />
                 <Compositions
                   tracks={favoriteTracks}

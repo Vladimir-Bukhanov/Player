@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDebouncedValue } from '../../hooks/useDebouncedValue';
 import { useFetchTracks } from '../../hooks/useFetchTracks';
 import type { SortBy } from '../../utils/sortTracks';
 import Compositions from '../Compositions/Compositions';
@@ -9,13 +10,14 @@ import styles from './MainContent.module.css';
 
 export default function MainContent() {
   const [sortBy, setSortBy] = useState<SortBy | null>(null);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchInput, setSearchInput] = useState('');
+  const searchQuery = useDebouncedValue(searchInput);
   const { tracks, loading, error } = useFetchTracks();
 
   return (
     <section>
       <div className={styles.mainContent__container}>
-        <SearchTerm value={searchQuery} onChange={setSearchQuery} />
+        <SearchTerm value={searchInput} onChange={setSearchInput} />
         <Player sortBy={sortBy} onSortChange={setSortBy} />
         <Compositions
           tracks={tracks}
