@@ -4,8 +4,6 @@ import FavoritesPage from './pages/FavoritesPage';
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
 
 export default function App() {
-  throw new Error('Test ErrorBoundary');
-
   return (
     <Routes>
       <Route path="/" element={<HomePage />}></Route>
