@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,scss}\"",
+    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css}\"",
     "preview": "vite preview",
     "prepare": "husky"
   },
@@ -44,7 +44,7 @@
     "vite": "^8.1.1"
   },
   "lint-staged": {
-    "src/**/*.{js,jsx,ts,tsx,json,css,scss}": [
+    "src/**/*.{js,jsx,ts,tsx,json,css}": [
       "prettier --write",
       "eslint --fix"
     ]
