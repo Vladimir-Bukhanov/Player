@@ -1,9 +1,10 @@
 import { useEffect, useRef } from 'react';
 import CustomSelect from '../CustomSelect/CustomSelect';
-import { usePlayerContext } from '../../hooks/usePlayer';
+import { usePlayer } from '../../hooks/usePlayer';
 import { getTrackStreamUrl } from '../../utils/getTrackStreamUrl';
 import type { SortBy } from '../../utils/sortTracks';
 import styles from './Player.module.css';
+import { useActions } from '../../hooks/useActions';
 
 const SORT_OPTIONS: { value: SortBy; label: string }[] = [
   { value: 'popular', label: 'popular' },
@@ -16,7 +17,8 @@ type PlayerProps = {
 };
 
 export default function Player({ sortBy = null, onSortChange }: PlayerProps) {
-  const { currentTrack, isPlaying, setPlaying } = usePlayerContext();
+  const { currentTrack, isPlaying } = usePlayer();
+  const { setPlaying } = useActions();
   const audioRef = useRef<HTMLAudioElement>(null);
   const ignoreEventsRef = useRef(false);
 

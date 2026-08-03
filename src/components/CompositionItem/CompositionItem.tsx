@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ITrack } from '../../types/Track';
 import styles from './CompositionItem.module.css';
-import { usePlayerContext } from '../../hooks/usePlayer';
+import { usePlayer } from '../../hooks/usePlayer';
 import play from '../../assets/play.png';
 import { useActions } from '../../hooks/useActions';
 import { useIsFavorite } from '../../hooks/useFavorites';
@@ -15,7 +15,8 @@ export default function CompositionItem({
   composition,
   variant = 'default',
 }: ICardItem) {
-  const { currentTrack, isPlaying, playTrack, stopTrack } = usePlayerContext();
+  const { currentTrack, isPlaying } = usePlayer();
+  const { playTrack, stopTrack } = useActions();
   const cover =
     composition.artwork?.['480x480'] ?? composition.artwork?.['150x150'];
   const [coverFailed, setCoverFailed] = useState(false);
