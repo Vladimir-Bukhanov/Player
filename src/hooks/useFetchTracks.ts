@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { ITrack } from '../types/Track';
-import axios, { AxiosError } from 'axios';
+import axios from 'axios';
 
 export const useFetchTracks = () => {
   const [tracks, setTracks] = useState<ITrack[]>([]);
@@ -24,8 +24,9 @@ export const useFetchTracks = () => {
 
       setTracks(tracksResponse.data.data);
     } catch (err) {
-      const error = err as AxiosError;
-      setError(error.message || 'Failed to fetch tracks');
+      setError(
+        axios.isAxiosError(err) ? err.message : 'Failed to fetch tracks',
+      );
     } finally {
       setLoading(false);
     }
