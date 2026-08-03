@@ -7,33 +7,46 @@ export const useFetchTracks = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchTracks = async () => {
-    try {
-      setLoading(true);
-      setError(null);
-
-      const tracksResponse = await axios.get<{ data: ITrack[] }>(
-        'https://api.audius.co/v1/tracks/trending',
-        {
-          params: {
-            time: 'week',
-            app_name: 'MyApp',
-          },
-        },
-      );
-
-      setTracks(tracksResponse.data.data);
-    } catch (err) {
-      setError(
-        axios.isAxiosError(err) ? err.message : 'Failed to fetch tracks',
-      );
-    } finally {
-      setLoading(false);
-    }
-  };
-
   useEffect(() => {
+    const controller = new AbortController();
+
+    const fetchTracks = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const tracksResponse = await axios.get<{ data: ITrack[] }>(
+          'https://api.audius.co/v1/tracks/trending',
+          {
+            signal: controller.signal,
+            params: {
+              time: 'week',
+              app_name: 'MyApp',
+            },
+          },
+        );
+
+        setTracks(tracksResponse.data.data);
+      } catch (err) {
+        if (controller.signal.aborted) {
+          return;
+        }
+
+        setError(
+          axios.isAxiosError(err) ? err.message : 'Failed to fetch tracks',
+        );
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    };
+
     fetchTracks();
+
+    return () => {
+      controller.abort();
+    };
   }, []);
 
   return { tracks, loading, error };
