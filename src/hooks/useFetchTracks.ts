@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import type { ITrack } from '../types/Track';
-import axios from 'axios';
 import type { SortBy } from '../types/SortBy';
+import axios from 'axios';
+
+export const PAGE_SIZE = 12;
 
 export const useFetchTracks = (
   searchQuery = '',
   sortBy: SortBy | null = null,
+  page = 0,
 ) => {
   const [tracks, setTracks] = useState<ITrack[]>([]);
   const [loading, setLoading] = useState(true);
@@ -21,26 +24,19 @@ export const useFetchTracks = (
         setLoading(true);
         setError(null);
 
-        const isSearch = normalizedQuery.length > 0;
-
-        const useSearch = isSearch || sortBy === 'recent';
-
-        const url = useSearch
-          ? 'https://api.audius.co/v1/tracks/search'
-          : 'https://api.audius.co/v1/tracks/trending';
-
-        const params = useSearch
-          ? {
-              ...(isSearch ? { query: normalizedQuery } : {}),
+        const tracksResponse = await axios.get<{ data: ITrack[] }>(
+          'https://api.audius.co/v1/tracks/search',
+          {
+            signal: controller.signal,
+            params: {
+              ...(normalizedQuery ? { query: normalizedQuery } : {}),
               ...(sortBy ? { sortMethod: sortBy } : {}),
+              limit: PAGE_SIZE,
+              offset: page * PAGE_SIZE,
               app_name: 'MyApp',
-            }
-          : { time: 'week', app_name: 'MyApp' };
-
-        const tracksResponse = await axios.get<{ data: ITrack[] }>(url, {
-          signal: controller.signal,
-          params,
-        });
+            },
+          },
+        );
 
         setTracks(tracksResponse.data.data);
       } catch (err) {
@@ -63,7 +59,12 @@ export const useFetchTracks = (
     return () => {
       controller.abort();
     };
-  }, [normalizedQuery, sortBy]);
+  }, [normalizedQuery, sortBy, page]);
 
-  return { tracks, loading, error };
+  return {
+    tracks,
+    loading,
+    error,
+    hasNext: tracks.length === PAGE_SIZE,
+  };
 };
