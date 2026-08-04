@@ -26,7 +26,7 @@ export default function MainContent() {
           error={error}
           sortBy={sortBy}
         />
-        <Recommended tracks={tracks} />
+        {!searchQuery.trim() && <Recommended tracks={tracks} />}
       </div>
     </section>
   );

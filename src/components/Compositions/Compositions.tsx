@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { ITrack } from '../../types/Track';
-import { filterTracks } from '../../utils/filterTracks';
 import { sortTracks, type SortBy } from '../../utils/sortTracks';
 import CompositionsList from '../CompositionsList/CompositionsList';
 import PaginationButtons from '../PaginationButtons/PaginationButtons';
@@ -15,7 +14,6 @@ type CompositionsProps = {
   loading?: boolean;
   error?: string | null;
   sortBy?: SortBy | null;
-  searchQuery?: string;
   title?: string;
   emptyMessage?: string;
 };
@@ -25,28 +23,18 @@ export default function Compositions({
   loading = false,
   error = null,
   sortBy = null,
-  searchQuery = '',
   title = 'Search results',
   emptyMessage = 'Not Found',
 }: CompositionsProps) {
   const [page, setPage] = useState(0);
   const [prevSortBy, setPrevSortBy] = useState(sortBy);
-  const [prevSearchQuery, setPrevSearchQuery] = useState(searchQuery);
 
   if (sortBy !== prevSortBy) {
     setPrevSortBy(sortBy);
     setPage(0);
   }
 
-  if (searchQuery !== prevSearchQuery) {
-    setPrevSearchQuery(searchQuery);
-    setPage(0);
-  }
-
-  const filteredTracks = filterTracks(tracks, searchQuery);
-  const sortedTracks = sortBy
-    ? sortTracks(filteredTracks, sortBy)
-    : filteredTracks;
+  const sortedTracks = sortBy ? sortTracks(tracks, sortBy) : tracks;
 
   const totalPages = Math.ceil(sortedTracks.length / PAGE_SIZE);
   const maxPage = Math.max(totalPages - 1, 0);
