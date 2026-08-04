@@ -1,6 +1,6 @@
 import type { IconProps } from './HomeIcon';
 
-export function HomeIcon({ className }: IconProps) {
+export function FavoriteIcon({ className }: IconProps) {
   return (
     <svg
       className={className}
