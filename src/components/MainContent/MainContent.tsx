@@ -15,6 +15,16 @@ export default function MainContent() {
   const [page, setPage] = useState(0);
 
   const searchQuery = useDebouncedValue(searchInput);
+
+  const [prevSearchQuery, setPrevSearchQuery] = useState(searchQuery);
+  const [prevSortBy, setPrevSortBy] = useState(sortBy);
+
+  if (searchQuery !== prevSearchQuery || sortBy !== prevSortBy) {
+    setPrevSearchQuery(searchQuery);
+    setPrevSortBy(sortBy);
+    setPage(0);
+  }
+
   const { tracks, loading, error, hasNext } = useFetchTracks(
     searchQuery,
     sortBy,
