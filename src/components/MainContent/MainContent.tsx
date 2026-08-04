@@ -12,8 +12,14 @@ import type { SortBy } from '../../types/SortBy';
 export default function MainContent() {
   const [sortBy, setSortBy] = useState<SortBy | null>(null);
   const [searchInput, setSearchInput] = useState('');
+  const [page, setPage] = useState(0);
+
   const searchQuery = useDebouncedValue(searchInput);
-  const { tracks, loading, error } = useFetchTracks(searchQuery, sortBy);
+  const { tracks, loading, error, hasNext } = useFetchTracks(
+    searchQuery,
+    sortBy,
+    page,
+  );
 
   return (
     <section>
@@ -25,7 +31,9 @@ export default function MainContent() {
           tracks={tracks}
           loading={loading}
           error={error}
-          sortBy={sortBy}
+          page={page}
+          onPageChange={setPage}
+          hasNext={hasNext}
         />
         {!searchQuery.trim() && <Recommended tracks={tracks} />}
       </div>

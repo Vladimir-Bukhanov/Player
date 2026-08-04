@@ -26,11 +26,7 @@ export default function FavoritesPage() {
             ) : (
               <div className={styles.mainContent__container}>
                 <Player />
-                <Compositions
-                  tracks={favoriteTracks}
-                  title="Your Favorites"
-                  emptyMessage="Not Found"
-                />
+                <Compositions tracks={favoriteTracks} title="Your Favorites" />
               </div>
             )}
           </section>
