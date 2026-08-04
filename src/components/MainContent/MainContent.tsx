@@ -12,7 +12,7 @@ export default function MainContent() {
   const [sortBy, setSortBy] = useState<SortBy | null>(null);
   const [searchInput, setSearchInput] = useState('');
   const searchQuery = useDebouncedValue(searchInput);
-  const { tracks, loading, error } = useFetchTracks();
+  const { tracks, loading, error } = useFetchTracks(searchQuery);
 
   return (
     <section>
@@ -20,11 +20,11 @@ export default function MainContent() {
         <SearchTerm value={searchInput} onChange={setSearchInput} />
         <Player sortBy={sortBy} onSortChange={setSortBy} />
         <Compositions
+          key={searchQuery}
           tracks={tracks}
           loading={loading}
           error={error}
           sortBy={sortBy}
-          searchQuery={searchQuery}
         />
         <Recommended tracks={tracks} />
       </div>
