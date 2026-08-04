@@ -4,9 +4,10 @@ import 'react-h5-audio-player/lib/styles.css';
 import CustomSelect from '../CustomSelect/CustomSelect';
 import { usePlayer } from '../../hooks/usePlayer';
 import { getTrackStreamUrl } from '../../utils/getTrackStreamUrl';
-import type { SortBy } from '../../utils/sortTracks';
+
 import styles from './Player.module.css';
 import { useActions } from '../../hooks/useActions';
+import type { SortBy } from '../../types/SortBy';
 
 const SORT_OPTIONS: { value: SortBy; label: string }[] = [
   { value: 'popular', label: 'popular' },

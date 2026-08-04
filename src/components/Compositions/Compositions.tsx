@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import type { ITrack } from '../../types/Track';
-import type { SortBy } from '../../utils/sortTracks';
+
 import CompositionsList from '../CompositionsList/CompositionsList';
 import PaginationButtons from '../PaginationButtons/PaginationButtons';
 import styles from './Compositions.module.css';
 import Loader from '../Loader/Loader';
 import ErrorMessage from '../ErrorMessage/ErrorMessage';
+import type { SortBy } from '../../types/SortBy';
 
 const PAGE_SIZE = 8;
 

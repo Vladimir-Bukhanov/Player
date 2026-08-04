@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ITrack } from '../types/Track';
-import type { SortBy } from '../utils/sortTracks';
 import axios from 'axios';
+import type { SortBy } from '../types/SortBy';
 
 export const useFetchTracks = (
   searchQuery = '',
