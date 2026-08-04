@@ -12,6 +12,7 @@
 @media (max-width: 680px) {
   .composition__block {
     width: 167px;
+    height: 100%;
   }
 }
 
@@ -56,17 +57,31 @@
   background: #dbdbdb;
 }
 
+.composition__title,
+.composition__author {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
 .composition__title {
+  width: 100%;
   margin-bottom: 4px;
+  padding-right: 28px;
   font-weight: 600;
   font-size: 16px;
   color: #2c3144;
+  -webkit-line-clamp: 2;
+  min-height: 2.4em;
 }
 
 .composition__author {
+  width: 100%;
+  padding-right: 28px;
   font-weight: 300;
   font-size: 14px;
   color: #898989;
+  -webkit-line-clamp: 1;
 }
 
 .favoriteIcon {
