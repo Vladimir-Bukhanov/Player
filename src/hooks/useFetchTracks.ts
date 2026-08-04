@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import type { ITrack } from '../types/Track';
-import type { SortBy } from '../types/SortBy';
+import type { ITrack } from '@/types/Track';
+import type { SortBy } from '@/types/SortBy';
 import axios from 'axios';
 
 export const PAGE_SIZE = 12;

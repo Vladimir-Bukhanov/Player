@@ -1,4 +1,4 @@
-import { useDialogContext } from '../../hooks/useDialog';
+import { useDialogContext } from '@/hooks/useDialog';
 import styles from './BurgerButton.module.css';
 
 export default function BurgerButton() {

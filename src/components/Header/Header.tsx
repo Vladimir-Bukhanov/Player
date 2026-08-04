@@ -1,7 +1,7 @@
-import logo from '../../assets/icons/logo.svg';
-import BurgerButton from '../BurgerButton/BurgerButton';
-import Navbar from '../Navbar/Navbar';
-import Overlay from '../Overlay/Overlay';
+import logo from '@/assets/icons/logo.svg';
+import BurgerButton from '@/components/BurgerButton/BurgerButton';
+import Navbar from '@/components/Navbar/Navbar';
+import Overlay from '@/components/Overlay/Overlay';
 import styles from './Header.module.css';
 
 export default function Header() {

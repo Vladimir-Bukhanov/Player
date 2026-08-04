@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 import AudioPlayer from 'react-h5-audio-player';
 import 'react-h5-audio-player/lib/styles.css';
-import CustomSelect from '../CustomSelect/CustomSelect';
-import { usePlayer } from '../../hooks/usePlayer';
-import { getTrackStreamUrl } from '../../utils/getTrackStreamUrl';
+import CustomSelect from '@/components/CustomSelect/CustomSelect';
+import { usePlayer } from '@/hooks/usePlayer';
+import { getTrackStreamUrl } from '@/utils/getTrackStreamUrl';
 
 import styles from './Player.module.css';
-import { useActions } from '../../hooks/useActions';
-import type { SortBy } from '../../types/SortBy';
+import { useActions } from '@/hooks/useActions';
+import type { SortBy } from '@/types/SortBy';
 
 const SORT_OPTIONS: { value: SortBy; label: string }[] = [
   { value: 'popular', label: 'popular' },

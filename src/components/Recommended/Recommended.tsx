@@ -1,8 +1,8 @@
-import { useFetchRecommendedTracks } from '../../hooks/useFetchRecommendedTracks';
+import { useFetchRecommendedTracks } from '@/hooks/useFetchRecommendedTracks';
 
-import CompositionItem from '../CompositionItem/CompositionItem';
-import ErrorMessage from '../ErrorMessage/ErrorMessage';
-import Loader from '../Loader/Loader';
+import CompositionItem from '@/components/CompositionItem/CompositionItem';
+import ErrorMessage from '@/components/ErrorMessage/ErrorMessage';
+import Loader from '@/components/Loader/Loader';
 import styles from './Recommended.module.css';
 
 export default function Recommended() {

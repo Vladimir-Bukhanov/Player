@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { ITrack } from '../../types/Track';
+import type { ITrack } from '@/types/Track';
 
 export type PlayerState = {
   currentTrack: ITrack | null;

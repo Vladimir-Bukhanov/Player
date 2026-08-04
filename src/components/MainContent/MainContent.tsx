@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { useDebouncedValue } from '../../hooks/useDebouncedValue';
-import { useFetchTracks } from '../../hooks/useFetchTracks';
+import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { useFetchTracks } from '@/hooks/useFetchTracks';
 
-import Compositions from '../Compositions/Compositions';
-import Player from '../Player/Player';
-import Recommended from '../Recommended/Recommended';
-import SearchTerm from '../SearchTerm/SearchTerm';
+import Compositions from '@/components/Compositions/Compositions';
+import Player from '@/components/Player/Player';
+import Recommended from '@/components/Recommended/Recommended';
+import SearchTerm from '@/components/SearchTerm/SearchTerm';
 import styles from './MainContent.module.css';
-import type { SortBy } from '../../types/SortBy';
+import type { SortBy } from '@/types/SortBy';
 
 export default function MainContent() {
   const [sortBy, setSortBy] = useState<SortBy | null>(null);

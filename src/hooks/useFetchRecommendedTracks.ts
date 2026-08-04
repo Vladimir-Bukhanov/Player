@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { ITrack } from '../types/Track';
+import type { ITrack } from '@/types/Track';
 import axios from 'axios';
 
 const RECOMMENDED_LIMIT = 5;

@@ -1,10 +1,10 @@
-import { useFavorites } from '../hooks/useFavorites';
-import Compositions from '../components/Compositions/Compositions';
-import compositionsStyles from '../components/Compositions/Compositions.module.css';
-import Layout from '../components/Layout/Layout';
-import LiveMusic from '../components/LiveMusic/LiveMusic';
-import Player from '../components/Player/Player';
-import styles from '../components/MainContent/MainContent.module.css';
+import { useFavorites } from '@/hooks/useFavorites';
+import Compositions from '@/components/Compositions/Compositions';
+import compositionsStyles from '@/components/Compositions/Compositions.module.css';
+import Layout from '@/components/Layout/Layout';
+import LiveMusic from '@/components/LiveMusic/LiveMusic';
+import Player from '@/components/Player/Player';
+import styles from '@/components/MainContent/MainContent.module.css';
 
 export default function FavoritesPage() {
   const favoriteTracks = useFavorites();

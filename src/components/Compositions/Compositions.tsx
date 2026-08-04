@@ -1,9 +1,9 @@
-import type { ITrack } from '../../types/Track';
-import CompositionsList from '../CompositionsList/CompositionsList';
-import PaginationButtons from '../PaginationButtons/PaginationButtons';
+import type { ITrack } from '@/types/Track';
+import CompositionsList from '@/components/CompositionsList/CompositionsList';
+import PaginationButtons from '@/components/PaginationButtons/PaginationButtons';
 import styles from './Compositions.module.css';
-import Loader from '../Loader/Loader';
-import ErrorMessage from '../ErrorMessage/ErrorMessage';
+import Loader from '@/components/Loader/Loader';
+import ErrorMessage from '@/components/ErrorMessage/ErrorMessage';
 
 type CompositionsProps = {
   tracks: ITrack[];

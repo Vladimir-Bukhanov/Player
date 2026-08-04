@@ -1,4 +1,4 @@
-import type { ITrack } from '../../types/Track';
+import type { ITrack } from '@/types/Track';
 
 const FAVORITES_STORAGE_KEY = 'favorites';
 

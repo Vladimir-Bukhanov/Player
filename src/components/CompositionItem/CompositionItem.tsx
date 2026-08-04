@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import type { ITrack } from '../../types/Track';
+import type { ITrack } from '@/types/Track';
 import styles from './CompositionItem.module.css';
-import { usePlayer } from '../../hooks/usePlayer';
-import play from '../../assets/play.png';
-import { useActions } from '../../hooks/useActions';
-import { useIsFavorite } from '../../hooks/useFavorites';
+import { usePlayer } from '@/hooks/usePlayer';
+import play from '@/assets/play.png';
+import { useActions } from '@/hooks/useActions';
+import { useIsFavorite } from '@/hooks/useFavorites';
 
 interface ICardItem {
   composition: ITrack;

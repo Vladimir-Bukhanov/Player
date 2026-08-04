@@ -1,5 +1,5 @@
-import Layout from '../../components/Layout/Layout';
-import LiveMusic from '../../components/LiveMusic/LiveMusic';
+import Layout from '@/components/Layout/Layout';
+import LiveMusic from '@/components/LiveMusic/LiveMusic';
 import styles from './NotFoundPage.module.css';
 
 export default function NotFoundPage() {

@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import type { ITrack } from '../../types/Track';
-import CompositionItem from '../CompositionItem/CompositionItem';
+import type { ITrack } from '@/types/Track';
+import CompositionItem from '@/components/CompositionItem/CompositionItem';
 import styles from './CompositionsList.module.css';
 
 interface ICompositionsList {

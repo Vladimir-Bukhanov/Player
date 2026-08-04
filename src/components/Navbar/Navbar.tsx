@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
 import styles from './Navbar.module.css';
-import { useDialogContext } from '../../hooks/useDialog';
+import { useDialogContext } from '@/hooks/useDialog';
 
 export default function Navbar() {
   const { isOpen, closeDialog } = useDialogContext();
