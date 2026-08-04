@@ -31,6 +31,13 @@ export default function MainContent() {
     page,
   );
 
+  const handlePageChange = (nextPage: number) => {
+    setPage(nextPage);
+    document
+      .getElementById('compositions')
+      ?.scrollIntoView({ block: 'start' });
+  };
+
   return (
     <section>
       <div className={styles.mainContent__container}>
@@ -41,7 +48,7 @@ export default function MainContent() {
           loading={loading}
           error={error}
           page={page}
-          onPageChange={setPage}
+          onPageChange={handlePageChange}
           hasNext={hasNext}
         />
         {!searchQuery.trim() && <Recommended />}

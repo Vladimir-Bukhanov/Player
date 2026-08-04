@@ -29,7 +29,7 @@ export default function Compositions({
   const showPagination = page !== undefined && onPageChange !== undefined;
 
   return (
-    <section className={styles.compositions}>
+    <section id="compositions" className={styles.compositions}>
       <p className={styles.compositions__title}>{title}</p>
       {error && <ErrorMessage message={error} />}
 
