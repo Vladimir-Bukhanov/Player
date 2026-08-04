@@ -1,8 +1,12 @@
 import { useEffect, useState } from 'react';
 import type { ITrack } from '../types/Track';
+import type { SortBy } from '../utils/sortTracks';
 import axios from 'axios';
 
-export const useFetchTracks = (searchQuery = '') => {
+export const useFetchTracks = (
+  searchQuery = '',
+  sortBy: SortBy | null = null,
+) => {
   const [tracks, setTracks] = useState<ITrack[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -18,11 +22,19 @@ export const useFetchTracks = (searchQuery = '') => {
         setError(null);
 
         const isSearch = normalizedQuery.length > 0;
-        const url = isSearch
+        // trending не умеет sortMethod; для recent без поиска идём в search
+        const useSearch = isSearch || sortBy === 'recent';
+
+        const url = useSearch
           ? 'https://api.audius.co/v1/tracks/search'
           : 'https://api.audius.co/v1/tracks/trending';
-        const params = isSearch
-          ? { query: normalizedQuery, app_name: 'MyApp' }
+
+        const params = useSearch
+          ? {
+              ...(isSearch ? { query: normalizedQuery } : {}),
+              ...(sortBy ? { sortMethod: sortBy } : {}),
+              app_name: 'MyApp',
+            }
           : { time: 'week', app_name: 'MyApp' };
 
         const tracksResponse = await axios.get<{ data: ITrack[] }>(url, {
@@ -51,7 +63,7 @@ export const useFetchTracks = (searchQuery = '') => {
     return () => {
       controller.abort();
     };
-  }, [normalizedQuery]);
+  }, [normalizedQuery, sortBy]);
 
   return { tracks, loading, error };
 };
