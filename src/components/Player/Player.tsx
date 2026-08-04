@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import AudioPlayer from 'react-h5-audio-player';
 import 'react-h5-audio-player/lib/styles.css';
 import CustomSelect from '../CustomSelect/CustomSelect';
@@ -18,12 +19,41 @@ type PlayerProps = {
 };
 
 export default function Player({ sortBy = null, onSortChange }: PlayerProps) {
-  const { currentTrack } = usePlayer();
+  const { currentTrack, isPlaying } = usePlayer();
   const { setPlaying } = useActions();
+  const playerRef = useRef<AudioPlayer>(null);
+  const ignoreEventsRef = useRef(false);
 
   const streamUrl = currentTrack
     ? getTrackStreamUrl(currentTrack.id)
     : undefined;
+
+  useEffect(() => {
+    const audio = playerRef.current?.audio.current;
+    if (!audio || !streamUrl) return;
+    audio.load();
+  }, [streamUrl]);
+
+  useEffect(() => {
+    const audio = playerRef.current?.audio.current;
+    if (!audio) return;
+
+    ignoreEventsRef.current = true;
+
+    if (isPlaying && streamUrl) {
+      void audio.play().finally(() => {
+        ignoreEventsRef.current = false;
+      });
+    } else {
+      audio.pause();
+      ignoreEventsRef.current = false;
+    }
+  }, [isPlaying, streamUrl]);
+
+  const syncPlaying = (playing: boolean) => {
+    if (ignoreEventsRef.current) return;
+    setPlaying(playing);
+  };
 
   return (
     <div className={styles.player__container}>
@@ -41,18 +71,20 @@ export default function Player({ sortBy = null, onSortChange }: PlayerProps) {
       <div className={styles.composition}>
         <p className={styles.player__title}>
           {currentTrack
-            ? `${currentTrack.title} — ${currentTrack.user.name}`
+            ? `${currentTrack.title}`
             : 'Select a track to listen to'}
         </p>
         <AudioPlayer
+          ref={playerRef}
           className={styles.audioPlayer}
           src={streamUrl}
           layout="horizontal"
           showJumpControls={false}
           customAdditionalControls={[]}
-          onPlay={() => setPlaying(true)}
-          onPause={() => setPlaying(false)}
-          onEnded={() => setPlaying(false)}
+          autoPlayAfterSrcChange={false}
+          onPlay={() => syncPlaying(true)}
+          onPause={() => syncPlaying(false)}
+          onEnded={() => syncPlaying(false)}
         />
       </div>
     </div>
