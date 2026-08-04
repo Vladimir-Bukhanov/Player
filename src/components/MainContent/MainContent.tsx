@@ -37,7 +37,6 @@ export default function MainContent() {
         <SearchTerm value={searchInput} onChange={setSearchInput} />
         <Player sortBy={sortBy} onSortChange={setSortBy} />
         <Compositions
-          key={searchQuery}
           tracks={tracks}
           loading={loading}
           error={error}
@@ -45,7 +44,7 @@ export default function MainContent() {
           onPageChange={setPage}
           hasNext={hasNext}
         />
-        {!searchQuery.trim() && <Recommended tracks={tracks} />}
+        {!searchQuery.trim() && <Recommended />}
       </div>
     </section>
   );
