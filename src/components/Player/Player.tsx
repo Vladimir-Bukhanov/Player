@@ -45,7 +45,11 @@ export default function Player({ sortBy = null, onSortChange }: PlayerProps) {
             : 'Select a track to listen to'}
         </p>
         <AudioPlayer
+          className={styles.audioPlayer}
           src={streamUrl}
+          layout="horizontal"
+          showJumpControls={false}
+          customAdditionalControls={[]}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={() => setPlaying(false)}
