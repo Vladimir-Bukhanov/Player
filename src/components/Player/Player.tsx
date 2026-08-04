@@ -1,4 +1,5 @@
-import { useEffect, useRef } from 'react';
+import AudioPlayer from 'react-h5-audio-player';
+import 'react-h5-audio-player/lib/styles.css';
 import CustomSelect from '../CustomSelect/CustomSelect';
 import { usePlayer } from '../../hooks/usePlayer';
 import { getTrackStreamUrl } from '../../utils/getTrackStreamUrl';
@@ -17,40 +18,12 @@ type PlayerProps = {
 };
 
 export default function Player({ sortBy = null, onSortChange }: PlayerProps) {
-  const { currentTrack, isPlaying } = usePlayer();
+  const { currentTrack } = usePlayer();
   const { setPlaying } = useActions();
-  const audioRef = useRef<HTMLAudioElement>(null);
-  const ignoreEventsRef = useRef(false);
 
   const streamUrl = currentTrack
     ? getTrackStreamUrl(currentTrack.id)
     : undefined;
-
-  useEffect(() => {
-    if (!audioRef.current || !streamUrl) return;
-    audioRef.current.load();
-  }, [streamUrl]);
-
-  useEffect(() => {
-    const audio = audioRef.current;
-    if (!audio) return;
-
-    ignoreEventsRef.current = true;
-
-    if (isPlaying && streamUrl) {
-      void audio.play().finally(() => {
-        ignoreEventsRef.current = false;
-      });
-    } else {
-      audio.pause();
-      ignoreEventsRef.current = false;
-    }
-  }, [isPlaying, streamUrl]);
-
-  const syncPlaying = (playing: boolean) => {
-    if (ignoreEventsRef.current) return;
-    setPlaying(playing);
-  };
 
   return (
     <div className={styles.player__container}>
@@ -71,13 +44,11 @@ export default function Player({ sortBy = null, onSortChange }: PlayerProps) {
             ? `${currentTrack.title} — ${currentTrack.user.name}`
             : 'Select a track to listen to'}
         </p>
-        <audio
-          ref={audioRef}
-          controls
+        <AudioPlayer
           src={streamUrl}
-          onPlay={() => syncPlaying(true)}
-          onPause={() => syncPlaying(false)}
-          onEnded={() => syncPlaying(false)}
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
         />
       </div>
     </div>
