@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import type { ITrack } from '../../types/Track';
-import { sortTracks, type SortBy } from '../../utils/sortTracks';
+import type { SortBy } from '../../utils/sortTracks';
 import CompositionsList from '../CompositionsList/CompositionsList';
 import PaginationButtons from '../PaginationButtons/PaginationButtons';
 import styles from './Compositions.module.css';
@@ -34,9 +34,7 @@ export default function Compositions({
     setPage(0);
   }
 
-  const sortedTracks = sortBy ? sortTracks(tracks, sortBy) : tracks;
-
-  const totalPages = Math.ceil(sortedTracks.length / PAGE_SIZE);
+  const totalPages = Math.ceil(tracks.length / PAGE_SIZE);
   const maxPage = Math.max(totalPages - 1, 0);
 
   if (page > maxPage) {
@@ -44,7 +42,7 @@ export default function Compositions({
   }
 
   const currentPage = Math.min(page, maxPage);
-  const pageTracks = sortedTracks.slice(
+  const pageTracks = tracks.slice(
     currentPage * PAGE_SIZE,
     currentPage * PAGE_SIZE + PAGE_SIZE,
   );
@@ -60,14 +58,14 @@ export default function Compositions({
       <div className={styles.compositions__content}>
         <div
           className={
-            loading || (!error && sortedTracks.length === 0)
+            loading || (!error && tracks.length === 0)
               ? `${styles.compositions__list} ${styles.compositions__list_centered}`
               : styles.compositions__list
           }
         >
           {loading ? (
             <Loader />
-          ) : !error && sortedTracks.length === 0 ? (
+          ) : !error && tracks.length === 0 ? (
             <h1 className={styles.empty}>{emptyMessage}</h1>
           ) : (
             !error && (

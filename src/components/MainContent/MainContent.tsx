@@ -12,7 +12,7 @@ export default function MainContent() {
   const [sortBy, setSortBy] = useState<SortBy | null>(null);
   const [searchInput, setSearchInput] = useState('');
   const searchQuery = useDebouncedValue(searchInput);
-  const { tracks, loading, error } = useFetchTracks(searchQuery);
+  const { tracks, loading, error } = useFetchTracks(searchQuery, sortBy);
 
   return (
     <section>

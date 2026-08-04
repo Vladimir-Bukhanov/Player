@@ -22,7 +22,7 @@ export const useFetchTracks = (
         setError(null);
 
         const isSearch = normalizedQuery.length > 0;
-        // trending не умеет sortMethod; для recent без поиска идём в search
+
         const useSearch = isSearch || sortBy === 'recent';
 
         const url = useSearch
