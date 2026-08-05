@@ -50,7 +50,7 @@
   left: 0;
   width: 24px;
   height: 2px;
-  background: var(var(--color-placeholder));
+  background: var(--color-placeholder);
 }
 
 .delete__button::before {
