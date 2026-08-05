@@ -1,4 +1,3 @@
-import { useContext } from 'react';
-import { PlayerContext } from '../contexts/PlayerContext/PlayerContext';
+import { useTypedSelector } from './useTypedSelector';
 
-export const usePlayerContext = () => useContext(PlayerContext);
+export const usePlayer = () => useTypedSelector((state) => state.player);

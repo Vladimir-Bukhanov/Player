@@ -1,9 +1,13 @@
 import { useEffect, useRef } from 'react';
-import CustomSelect from '../CustomSelect/CustomSelect';
-import { usePlayerContext } from '../../hooks/usePlayer';
-import { getTrackStreamUrl } from '../../utils/getTrackStreamUrl';
-import type { SortBy } from '../../utils/sortTracks';
+import AudioPlayer from 'react-h5-audio-player';
+import 'react-h5-audio-player/lib/styles.css';
+import CustomSelect from '@/components/CustomSelect/CustomSelect';
+import { usePlayer } from '@/hooks/usePlayer';
+import { getTrackStreamUrl } from '@/utils/getTrackStreamUrl';
+
 import styles from './Player.module.css';
+import { useActions } from '@/hooks/useActions';
+import type { SortBy } from '@/types/SortBy';
 
 const SORT_OPTIONS: { value: SortBy; label: string }[] = [
   { value: 'popular', label: 'popular' },
@@ -16,8 +20,9 @@ type PlayerProps = {
 };
 
 export default function Player({ sortBy = null, onSortChange }: PlayerProps) {
-  const { currentTrack, isPlaying, setPlaying } = usePlayerContext();
-  const audioRef = useRef<HTMLAudioElement>(null);
+  const { currentTrack, isPlaying } = usePlayer();
+  const { setPlaying } = useActions();
+  const playerRef = useRef<AudioPlayer>(null);
   const ignoreEventsRef = useRef(false);
 
   const streamUrl = currentTrack
@@ -25,12 +30,13 @@ export default function Player({ sortBy = null, onSortChange }: PlayerProps) {
     : undefined;
 
   useEffect(() => {
-    if (!audioRef.current || !streamUrl) return;
-    audioRef.current.load();
+    const audio = playerRef.current?.audio.current;
+    if (!audio || !streamUrl) return;
+    audio.load();
   }, [streamUrl]);
 
   useEffect(() => {
-    const audio = audioRef.current;
+    const audio = playerRef.current?.audio.current;
     if (!audio) return;
 
     ignoreEventsRef.current = true;
@@ -66,13 +72,17 @@ export default function Player({ sortBy = null, onSortChange }: PlayerProps) {
       <div className={styles.composition}>
         <p className={styles.player__title}>
           {currentTrack
-            ? `${currentTrack.title} — ${currentTrack.user.name}`
+            ? `${currentTrack.title}`
             : 'Select a track to listen to'}
         </p>
-        <audio
-          ref={audioRef}
-          controls
+        <AudioPlayer
+          ref={playerRef}
+          className={styles.audioPlayer}
           src={streamUrl}
+          layout="horizontal"
+          showJumpControls={false}
+          customAdditionalControls={[]}
+          autoPlayAfterSrcChange={false}
           onPlay={() => syncPlaying(true)}
           onPause={() => syncPlaying(false)}
           onEnded={() => syncPlaying(false)}

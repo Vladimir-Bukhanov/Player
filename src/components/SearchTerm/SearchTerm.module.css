@@ -2,7 +2,7 @@
   position: relative;
   display: flex;
   width: 100%;
-  border: 1px solid var(--Neutral-300, #6e6e6e);
+  border: 1px solid var(--color-input);
   border-radius: 12px;
   padding: 12px;
   align-items: center;
@@ -15,11 +15,11 @@
   outline: none;
   font-size: 16px;
   font-weight: 300;
-  color: var(--Neutral-100, #2c3144);
+  color: var(--color-cart-item);
 }
 
 .search__input::placeholder {
-  color: var(--Neutral-300, #898989);
+  color: var(--color-placeholder);
 }
 
 .searchIcon {
@@ -29,7 +29,7 @@
 }
 
 .search__container:has(.search__input:focus) .searchIcon path {
-  fill: var(--Neutral-300, #6e6e6e);
+  fill: var(--color-input);
 }
 
 .delete__button {
@@ -50,7 +50,7 @@
   left: 0;
   width: 24px;
   height: 2px;
-  background: var(--Neutral-400, #898989);
+  background: var(--color-placeholder);
 }
 
 .delete__button::before {

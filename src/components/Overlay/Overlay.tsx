@@ -1,5 +1,5 @@
-import { useDialogContext } from '../../hooks/useDialog';
-import Navbar from '../Navbar/Navbar';
+import { useDialogContext } from '@/hooks/useDialog';
+import Navbar from '@/components/Navbar/Navbar';
 import styles from './Overlay.module.css';
 
 export default function Overlay() {

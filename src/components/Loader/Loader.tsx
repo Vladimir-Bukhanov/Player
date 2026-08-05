@@ -1,6 +1,6 @@
 import styles from './Loader.module.css';
-import loaderDesktop from '../../assets/loader-desktop.png';
-import loaderMobile from '../../assets/loader-mobile.png';
+import loaderDesktop from '@/assets/loader-desktop.png';
+import loaderMobile from '@/assets/loader-mobile.png';
 
 export default function Loader() {
   return (

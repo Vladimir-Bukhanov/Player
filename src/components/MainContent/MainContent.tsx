@@ -1,32 +1,56 @@
 import { useState } from 'react';
-import { useDebouncedValue } from '../../hooks/useDebouncedValue';
-import { useFetchTracks } from '../../hooks/useFetchTracks';
-import type { SortBy } from '../../utils/sortTracks';
-import Compositions from '../Compositions/Compositions';
-import Player from '../Player/Player';
-import Recommended from '../Recommended/Recommended';
-import SearchTerm from '../SearchTerm/SearchTerm';
+import { useDebouncedValue } from '@/hooks/useDebouncedValue';
+import { useFetchTracks } from '@/hooks/useFetchTracks';
+
+import Compositions from '@/components/Compositions/Compositions';
+import Player from '@/components/Player/Player';
+import Recommended from '@/components/Recommended/Recommended';
+import SearchTerm from '@/components/SearchTerm/SearchTerm';
 import styles from './MainContent.module.css';
+import type { SortBy } from '@/types/SortBy';
 
 export default function MainContent() {
   const [sortBy, setSortBy] = useState<SortBy | null>(null);
   const [searchInput, setSearchInput] = useState('');
+  const [page, setPage] = useState(0);
+
   const searchQuery = useDebouncedValue(searchInput);
-  const { tracks, loading, error } = useFetchTracks();
+
+  const { tracks, loading, error, hasNext } = useFetchTracks(
+    searchQuery,
+    sortBy,
+    page,
+  );
+
+  const handleSearchChange = (value: string) => {
+    setSearchInput(value);
+    setPage(0);
+  };
+
+  const handleSortChange = (value: SortBy) => {
+    setSortBy(value);
+    setPage(0);
+  };
+
+  const handlePageChange = (nextPage: number) => {
+    setPage(nextPage);
+    document.getElementById('compositions')?.scrollIntoView({ block: 'start' });
+  };
 
   return (
     <section>
       <div className={styles.mainContent__container}>
-        <SearchTerm value={searchInput} onChange={setSearchInput} />
-        <Player sortBy={sortBy} onSortChange={setSortBy} />
+        <SearchTerm value={searchInput} onChange={handleSearchChange} />
+        <Player sortBy={sortBy} onSortChange={handleSortChange} />
         <Compositions
           tracks={tracks}
           loading={loading}
           error={error}
-          sortBy={sortBy}
-          searchQuery={searchQuery}
+          page={page}
+          onPageChange={handlePageChange}
+          hasNext={hasNext}
         />
-        <Recommended tracks={tracks} />
+        {!searchQuery.trim() && <Recommended />}
       </div>
     </section>
   );

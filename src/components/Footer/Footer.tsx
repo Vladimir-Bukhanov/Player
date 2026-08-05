@@ -1,5 +1,5 @@
 import styles from './Footer.module.css';
-import footerLogo from '../../assets/footer-logo.png';
+import footerLogo from '@/assets/footer-logo.png';
 
 export default function Footer() {
   return (

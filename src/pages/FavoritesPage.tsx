@@ -1,17 +1,12 @@
-import { useState } from 'react';
-import { useDebouncedValue } from '../hooks/useDebouncedValue';
-import { useFavorites } from '../hooks/useFavorites';
-import Compositions from '../components/Compositions/Compositions';
-import compositionsStyles from '../components/Compositions/Compositions.module.css';
-import Layout from '../components/Layout/Layout';
-import LiveMusic from '../components/LiveMusic/LiveMusic';
-import Player from '../components/Player/Player';
-import SearchTerm from '../components/SearchTerm/SearchTerm';
-import styles from '../components/MainContent/MainContent.module.css';
+import { useFavorites } from '@/hooks/useFavorites';
+import Compositions from '@/components/Compositions/Compositions';
+import compositionsStyles from '@/components/Compositions/Compositions.module.css';
+import Layout from '@/components/Layout/Layout';
+import LiveMusic from '@/components/LiveMusic/LiveMusic';
+import Player from '@/components/Player/Player';
+import styles from '@/components/MainContent/MainContent.module.css';
 
 export default function FavoritesPage() {
-  const [searchInput, setSearchInput] = useState('');
-  const searchQuery = useDebouncedValue(searchInput);
   const favoriteTracks = useFavorites();
 
   return (
@@ -30,13 +25,8 @@ export default function FavoritesPage() {
               </div>
             ) : (
               <div className={styles.mainContent__container}>
-                <SearchTerm value={searchInput} onChange={setSearchInput} />
                 <Player />
-                <Compositions
-                  tracks={favoriteTracks}
-                  searchQuery={searchQuery}
-                  title="Your Favorites"
-                />
+                <Compositions tracks={favoriteTracks} title="Your Favorites" />
               </div>
             )}
           </section>
