@@ -4,7 +4,7 @@
   flex-direction: column;
   align-items: start;
   width: 193px;
-  border: 1px solid #dbdbdb;
+  border: 1px solid var(--color-cart-border);
   border-radius: 10px;
   padding: 12px;
 }
@@ -54,7 +54,7 @@
   height: 91px;
   border-radius: 12px;
   margin-bottom: 20px;
-  background: #dbdbdb;
+  background: var(--color-cart-border);
 }
 
 .composition__title,
@@ -70,7 +70,7 @@
   padding-right: 28px;
   font-weight: 600;
   font-size: 16px;
-  color: #2c3144;
+  color: var(--color-cart-item);
   -webkit-line-clamp: 2;
   min-height: 2.4em;
 }
@@ -80,7 +80,7 @@
   padding-right: 28px;
   font-weight: 300;
   font-size: 14px;
-  color: #898989;
+  color: var(--color-placeholder);
   -webkit-line-clamp: 1;
 }
 
@@ -92,11 +92,11 @@
 }
 
 .favorite {
-  fill: #f17900;
+  fill: var(--color-primary-100);
 }
 
 .favorite path {
-  stroke: #f17900;
+  stroke: var(--color-primary-100);
 }
 
 .play__btn {
@@ -117,7 +117,7 @@
   height: 36px;
   gap: 2px;
   border-radius: 50%;
-  background: #121212;
+  background: var(--color-dark);
   opacity: 0.5;
 }
 

@@ -9,14 +9,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background-color: var(--colors-light, #fefefe);
+  background-color: var(--color-light);
   border-radius: 10px;
   padding: 10px 8px 10px 16px;
-  box-shadow: 0px 4px 20px 0px #f1790033;
+  box-shadow: 0px 4px 20px 0px var(--color-select-trigger);
   font-size: 14px;
   font-family: inherit;
   font-weight: 500;
-  color: #252729;
+  color: var(--color-custom-select);
   border: none;
   cursor: pointer;
 }
@@ -24,8 +24,8 @@
 .select__arrow {
   width: 8px;
   height: 8px;
-  border-right: 2px solid #252729;
-  border-bottom: 2px solid #252729;
+  border-right: 2px solid var(--color-custom-select);
+  border-bottom: 2px solid var(--color-custom-select);
   transform: rotate(45deg);
   transition: transform 0.2s ease;
   margin-right: 6px;
@@ -47,9 +47,9 @@
   list-style: none;
   margin: 0;
   padding: 8px;
-  background: #fefefe;
+  background: var(--color-light);
   border-radius: 10px;
-  box-shadow: 0px 4px 20px 0px #ffd6004d;
+  box-shadow: 0px 4px 20px 0px var(--color-box-shadow-select);
 }
 
 .select__option {
@@ -62,6 +62,6 @@
   font-size: 14px;
   font-family: inherit;
   font-weight: 500;
-  color: #252729;
+  color: var(--color-custom-select);
   cursor: pointer;
 }

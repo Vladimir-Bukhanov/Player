@@ -23,7 +23,7 @@
 .sort__player span {
   font-weight: 300;
   font-size: 16px;
-  color: #393939;
+  color: var(--color-sort);
 }
 
 .composition {
@@ -34,7 +34,7 @@
 .player__title {
   font-weight: 500;
   font-size: 24px;
-  color: #121212;
+  color: var(--color-dark);
   margin-bottom: 10px;
 }
 
@@ -47,7 +47,7 @@
   gap: 8px;
   padding: 15px 14px;
   box-sizing: border-box;
-  background-color: #f1f3f4;
+  background-color: var(--color-audio);
   box-shadow: none;
   justify-content: center;
 }

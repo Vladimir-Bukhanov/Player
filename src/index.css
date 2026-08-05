@@ -1,11 +1,21 @@
 :root {
   --color-black: #1c1c1c;
   --color-white: #ffffff;
+  --color-dark: #121212;
+  --color-light: #fefefe;
   --color-error: #db0000;
   --color-placeholder: #8e8e8e;
   --color-input: #6e6e6e;
   --color-primary-100: #f17900;
   --color-primary-200: #ffb366;
+  --color-box-shadow-select: #ffd6004d;
+  --color-box-shadow: #0000001f;
+  --color-custom-select: #252729;
+  --color-select-trigger: #f1790033;
+  --color-cart-item: #2c3144;
+  --color-cart-border: #dbdbdb;
+  --color-sort: #393939;
+  --color-audio: #f1f3f4;
 }
 
 * {
@@ -22,9 +32,9 @@ html {
 body {
   width: 100%;
   min-height: 100%;
-  background: #fff;
+  background: var(--color-white);
   border-radius: 24px;
-  box-shadow: 0px 4px 20px 0px #0000001f;
+  box-shadow: 0px 4px 20px 0px var(--color-box-shadow);
 }
 
 #root {

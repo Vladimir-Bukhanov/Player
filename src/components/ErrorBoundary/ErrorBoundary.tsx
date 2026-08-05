@@ -1,5 +1,5 @@
 import { Component, type ReactNode } from 'react';
-import styles from './ErrorBoundart.module.css';
+import styles from './ErrorBoundary.module.css';
 
 type Props = {
   children: ReactNode;
