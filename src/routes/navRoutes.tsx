@@ -1,15 +1,16 @@
 import { FavoriteIcon } from '@/components/FavoriteIcon';
 import { HomeIcon } from '@/components/HomeIcon';
+import { ROUTES } from './routes';
 
 export const navRoutes = [
   {
-    path: '/',
+    path: ROUTES.home,
     label: 'Home',
     Icon: HomeIcon,
     iconClassName: 'iconFill' as const,
   },
   {
-    path: '/favorites',
+    path: ROUTES.favorites,
     label: 'Your favorites',
     Icon: FavoriteIcon,
     iconClassName: undefined,

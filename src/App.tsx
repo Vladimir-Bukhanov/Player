@@ -4,6 +4,7 @@ import FavoritesPage from './pages/FavoritesPage';
 import NotFoundPage from './pages/NotFoundPage/NotFoundPage';
 import ScrollToTop from './components/ScrollToTop/ScrollToTop';
 import type { ReactNode } from 'react';
+import { ROUTES } from './routes/routes';
 
 type AppRoute = {
   path: string;
@@ -11,9 +12,9 @@ type AppRoute = {
 };
 
 const routes: AppRoute[] = [
-  { path: '/', element: <HomePage /> },
-  { path: '/favorites', element: <FavoritesPage /> },
-  { path: '*', element: <NotFoundPage /> },
+  { path: ROUTES.home, element: <HomePage /> },
+  { path: ROUTES.favorites, element: <FavoritesPage /> },
+  { path: ROUTES.notFound, element: <NotFoundPage /> },
 ];
 
 export default function App() {
