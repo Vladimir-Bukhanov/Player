@@ -1,3 +1,13 @@
+:root {
+  --color-black: #1c1c1c;
+  --color-white: #ffffff;
+  --color-error: #db0000;
+  --color-placeholder: #8e8e8e;
+  --color-input: #6e6e6e;
+  --color-primary-100: #f17900;
+  --color-primary-200: #ffb366;
+}
+
 * {
   font-family: 'Inter', sans-serif;
   box-sizing: border-box;
