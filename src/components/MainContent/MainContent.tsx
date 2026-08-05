@@ -16,33 +16,32 @@ export default function MainContent() {
 
   const searchQuery = useDebouncedValue(searchInput);
 
-  const [prevSearchQuery, setPrevSearchQuery] = useState(searchQuery);
-  const [prevSortBy, setPrevSortBy] = useState(sortBy);
-
-  if (searchQuery !== prevSearchQuery || sortBy !== prevSortBy) {
-    setPrevSearchQuery(searchQuery);
-    setPrevSortBy(sortBy);
-    setPage(0);
-  }
-
   const { tracks, loading, error, hasNext } = useFetchTracks(
     searchQuery,
     sortBy,
     page,
   );
 
+  const handleSearchChange = (value: string) => {
+    setSearchInput(value);
+    setPage(0);
+  };
+
+  const handleSortChange = (value: SortBy) => {
+    setSortBy(value);
+    setPage(0);
+  };
+
   const handlePageChange = (nextPage: number) => {
     setPage(nextPage);
-    document
-      .getElementById('compositions')
-      ?.scrollIntoView({ block: 'start' });
+    document.getElementById('compositions')?.scrollIntoView({ block: 'start' });
   };
 
   return (
     <section>
       <div className={styles.mainContent__container}>
-        <SearchTerm value={searchInput} onChange={setSearchInput} />
-        <Player sortBy={sortBy} onSortChange={setSortBy} />
+        <SearchTerm value={searchInput} onChange={handleSearchChange} />
+        <Player sortBy={sortBy} onSortChange={handleSortChange} />
         <Compositions
           tracks={tracks}
           loading={loading}
