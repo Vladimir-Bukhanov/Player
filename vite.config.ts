@@ -12,4 +12,5 @@ export default defineConfig({
       '@': path.resolve(rootDir, 'src'),
     },
   },
+  base: '/Player/',
 });

@@ -8,7 +8,6 @@ export const store = configureStore({
     favorites: loadFavorites(),
   },
 });
-
 store.subscribe(() => {
   saveFavorites(store.getState().favorites);
 });
